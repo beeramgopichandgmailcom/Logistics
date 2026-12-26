@@ -1,15 +1,13 @@
-
 import axios from "axios";
 
-const API_URL =
-  import.meta.env.VITE_API_URL || "http://localhost:5000/api";
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000/api";
 
 const authAPI = axios.create({
   baseURL: `${API_URL}/auth`,
   withCredentials: true,
   headers: {
-    "Content-Type": "application/json"
-  }
+    "Content-Type": "application/json",
+  },
 });
 
 const authService = {
@@ -27,17 +25,17 @@ const authService = {
     return response.data;
   },
   forgotPassword: async (email) => {
-  const response = await authAPI.post("/forgot-password", { email });
-  return response.data;
-},
+    const response = await authAPI.post("/forgot-password", { email });
+    return response.data;
+  },
 
-resetPassword: async (token, password) => {
-  const response = await authAPI.post("/reset-password", {
-    token,
-    password
-  });
-  return response.data;
-},
+  resetPassword: async (token, password) => {
+    const response = await authAPI.post("/reset-password", {
+      token,
+      password,
+    });
+    return response.data;
+  },
   getMe: async () => {
     const response = await authAPI.get("/me");
     return response.data;
@@ -46,7 +44,7 @@ resetPassword: async (token, password) => {
   logout: async () => {
     const response = await authAPI.post("/logout");
     return response.data;
-  }
+  },
 };
 
 export default authService;

@@ -1,4 +1,3 @@
-
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { GoogleOAuthProvider } from "@react-oauth/google";
 
@@ -51,80 +50,80 @@ function App() {
       <AuthProvider>
         <BrowserRouter>
           <Routes>
-  <Route path="/" element={<Home />} />
+            <Route path="/" element={<Home />} />
 
-  {/* Public routes - Logged-out users only */}
-  <Route
-    path="/logistics"
-    element={
-      <PublicRoute>
-        <Logistics />
-      </PublicRoute>
-    }
-  />
+            {/* Public routes - Logged-out users only */}
+            <Route
+              path="/logistics"
+              element={
+                <PublicRoute>
+                  <Logistics />
+                </PublicRoute>
+              }
+            />
 
-  <Route
-    path="/login"
-    element={
-      <PublicRoute>
-        <Login />
-      </PublicRoute>
-    }
-  />
+            <Route
+              path="/login"
+              element={
+                <PublicRoute>
+                  <Login />
+                </PublicRoute>
+              }
+            />
 
-  <Route
-    path="/register"
-    element={
-      <PublicRoute>
-        <Register />
-      </PublicRoute>
-    }
-  />
+            <Route
+              path="/register"
+              element={
+                <PublicRoute>
+                  <Register />
+                </PublicRoute>
+              }
+            />
 
-  <Route
-  path="/forgot-password"
-  element={
-    <PublicRoute>
-      <ForgotPassword />
-    </PublicRoute>
-  }
-/>
-<Route
-  path="/reset-password/:token"
-  element={
-    <PublicRoute>
-      <ResetPassword />
-    </PublicRoute>
-  }
-/>
+            <Route
+              path="/forgot-password"
+              element={
+                <PublicRoute>
+                  <ForgotPassword />
+                </PublicRoute>
+              }
+            />
+            <Route
+              path="/reset-password/:token"
+              element={
+                <PublicRoute>
+                  <ResetPassword />
+                </PublicRoute>
+              }
+            />
 
-  {/* Guest shipping remains accessible */}
-  <Route
-    path="/logistics/guest-shipping"
-    element={<GuestShipping />}
-  />
+            {/* Guest shipping remains accessible */}
+            <Route
+              path="/logistics/guest-shipping"
+              element={<GuestShipping />}
+            />
 
-  {/* Protected Dashboard */}
-  <Route
-    path="/dashboard"
-    element={
-      <ProtectedRoute>
-        <Dashboard />
-      </ProtectedRoute>
-    }
-  />
-  <Route
-  path="/dashboard/shipments/new"
-  element={
-    <ProtectedRoute>
-      <UserShipment />
-    </ProtectedRoute>
-  }
-/>
+            {/* Protected Dashboard */}
+            <Route
+              path="/dashboard"
+              element={
+                <ProtectedRoute>
+                  <Dashboard />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/dashboard/shipments/new"
+              element={
+                <ProtectedRoute>
+                  <UserShipment />
+                </ProtectedRoute>
+              }
+            />
 
-  {/* Unknown routes */}
-  <Route path="*" element={<Navigate to="/" replace />} />
-</Routes>
+            {/* Unknown routes */}
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
         </BrowserRouter>
       </AuthProvider>
     </GoogleOAuthProvider>

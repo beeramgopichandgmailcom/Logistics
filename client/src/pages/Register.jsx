@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { Eye, EyeOff, Package, ArrowLeft } from "lucide-react";
@@ -15,7 +14,7 @@ function Register() {
     name: "",
     email: "",
     password: "",
-    confirmPassword: ""
+    confirmPassword: "",
   });
 
   const [showPassword, setShowPassword] = useState(false);
@@ -26,7 +25,7 @@ function Register() {
   const handleChange = (e) => {
     setFormData({
       ...formData,
-      [e.target.name]: e.target.value
+      [e.target.name]: e.target.value,
     });
   };
 
@@ -50,57 +49,56 @@ function Register() {
       await register({
         name: formData.name,
         email: formData.email,
-        password: formData.password
+        password: formData.password,
       });
 
       navigate("/dashboard", { replace: true });
     } catch (error) {
       setError(
-        error.response?.data?.message ||
-        "Unable to create your account."
+        error.response?.data?.message || "Unable to create your account.",
       );
     } finally {
       setLoading(false);
     }
   };
   const handleGoogleSuccess = async (credentialResponse) => {
-  setError("");
-  setLoading(true);
+    setError("");
+    setLoading(true);
 
-  try {
-    const credential = credentialResponse.credential;
+    try {
+      const credential = credentialResponse.credential;
 
-    if (!credential) {
-      throw new Error("Google did not return a valid credential");
+      if (!credential) {
+        throw new Error("Google did not return a valid credential");
+      }
+
+      await googleLogin(credential);
+
+      navigate("/dashboard", { replace: true });
+    } catch (error) {
+      setError(
+        error.response?.data?.message ||
+          error.message ||
+          "Google Sign-In failed. Please try again.",
+      );
+    } finally {
+      setLoading(false);
     }
-
-    await googleLogin(credential);
-
-    navigate("/dashboard", { replace: true });
-  } catch (error) {
-    setError(
-      error.response?.data?.message ||
-      error.message ||
-      "Google Sign-In failed. Please try again."
-    );
-  } finally {
-    setLoading(false);
-  }
-};
+  };
   return (
     <div className="auth-page">
-
       <Link to="/" className="auth-back-home">
         <ArrowLeft size={17} />
         Back to Home
       </Link>
 
       <div className="auth-container">
-
         <div className="auth-brand-panel">
           <Link to="/" className="auth-brand">
             <Package size={27} />
-            <span>LOGISTICS<span>.</span></span>
+            <span>
+              LOGISTICS<span>.</span>
+            </span>
           </Link>
 
           <div className="auth-brand-content">
@@ -113,9 +111,8 @@ function Register() {
             </h1>
 
             <p>
-              Create your account to manage deliveries,
-              access shipment information and enjoy a
-              seamless shipping experience.
+              Create your account to manage deliveries, access shipment
+              information and enjoy a seamless shipping experience.
             </p>
           </div>
 
@@ -125,9 +122,7 @@ function Register() {
         </div>
 
         <div className="auth-form-panel">
-
           <div className="auth-form-wrapper">
-
             <h2>Create Account</h2>
 
             <p className="auth-subtitle">
@@ -135,11 +130,11 @@ function Register() {
             </p>
 
             <div className="google-login-wrapper">
-             <GoogleAuthButton
-  onSuccess={handleGoogleSuccess}
-  onError={() => setError("Google Sign-In failed")}
-  text="signup_with"
-/>
+              <GoogleAuthButton
+                onSuccess={handleGoogleSuccess}
+                onError={() => setError("Google Sign-In failed")}
+                text="signup_with"
+              />
             </div>
 
             <div className="auth-divider">
@@ -147,7 +142,6 @@ function Register() {
             </div>
 
             <form onSubmit={handleSubmit}>
-
               <div className="auth-field">
                 <label htmlFor="name">Full Name</label>
 
@@ -195,7 +189,9 @@ function Register() {
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
-                    aria-label={showPassword ? "Hide password" : "Show password"}
+                    aria-label={
+                      showPassword ? "Hide password" : "Show password"
+                    }
                   >
                     {showPassword ? <EyeOff size={19} /> : <Eye size={19} />}
                   </button>
@@ -219,18 +215,20 @@ function Register() {
                   <button
                     type="button"
                     onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                    aria-label={showConfirmPassword ? "Hide password" : "Show password"}
+                    aria-label={
+                      showConfirmPassword ? "Hide password" : "Show password"
+                    }
                   >
-                    {showConfirmPassword ? <EyeOff size={19} /> : <Eye size={19} />}
+                    {showConfirmPassword ? (
+                      <EyeOff size={19} />
+                    ) : (
+                      <Eye size={19} />
+                    )}
                   </button>
                 </div>
               </div>
 
-              {error && (
-                <div className="auth-error">
-                  {error}
-                </div>
-              )}
+              {error && <div className="auth-error">{error}</div>}
 
               <button
                 type="submit"
@@ -239,18 +237,14 @@ function Register() {
               >
                 {loading ? "Creating Account..." : "Create Account"}
               </button>
-
             </form>
 
             <p className="auth-switch">
               Already have an account?
               <Link to="/login"> Login</Link>
             </p>
-
           </div>
-
         </div>
-
       </div>
     </div>
   );

@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { Package, ArrowLeft, Eye, EyeOff } from "lucide-react";
@@ -47,17 +46,16 @@ function ResetPassword() {
       const response = await authService.resetPassword(token, password);
 
       setSuccess(
-        response.message || "Your password has been reset successfully."
+        response.message || "Your password has been reset successfully.",
       );
 
       setTimeout(() => {
         navigate("/login", { replace: true });
       }, 1800);
-
     } catch (error) {
       setError(
         error.response?.data?.message ||
-        "Unable to reset password. Your link may have expired."
+          "Unable to reset password. Your link may have expired.",
       );
     } finally {
       setLoading(false);
@@ -75,7 +73,9 @@ function ResetPassword() {
         <div className="auth-brand-panel">
           <Link to="/" className="auth-brand">
             <Package size={27} />
-            <span>LOGISTICS<span>.</span></span>
+            <span>
+              LOGISTICS<span>.</span>
+            </span>
           </Link>
 
           <div className="auth-brand-content">
@@ -83,14 +83,12 @@ function ResetPassword() {
 
             <h1>
               A fresh start.
-              <br />
-              A stronger password.
+              <br />A stronger password.
             </h1>
 
             <p>
-              Create a new password to secure your
-              Logistics account and continue managing
-              your shipments.
+              Create a new password to secure your Logistics account and
+              continue managing your shipments.
             </p>
           </div>
 
@@ -103,9 +101,7 @@ function ResetPassword() {
           <div className="auth-form-wrapper">
             <h2>Reset Password</h2>
 
-            <p className="auth-subtitle">
-              Enter your new password below.
-            </p>
+            <p className="auth-subtitle">Enter your new password below.</p>
 
             <form onSubmit={handleSubmit}>
               <div className="auth-field">
@@ -126,7 +122,9 @@ function ResetPassword() {
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
-                    aria-label={showPassword ? "Hide password" : "Show password"}
+                    aria-label={
+                      showPassword ? "Hide password" : "Show password"
+                    }
                   >
                     {showPassword ? <EyeOff size={19} /> : <Eye size={19} />}
                   </button>
@@ -150,9 +148,7 @@ function ResetPassword() {
 
                   <button
                     type="button"
-                    onClick={() =>
-                      setShowConfirmPassword(!showConfirmPassword)
-                    }
+                    onClick={() => setShowConfirmPassword(!showConfirmPassword)}
                     aria-label={
                       showConfirmPassword ? "Hide password" : "Show password"
                     }
@@ -166,17 +162,9 @@ function ResetPassword() {
                 </div>
               </div>
 
-              {error && (
-                <div className="auth-error">
-                  {error}
-                </div>
-              )}
+              {error && <div className="auth-error">{error}</div>}
 
-              {success && (
-                <div className="auth-success">
-                  {success}
-                </div>
-              )}
+              {success && <div className="auth-success">{success}</div>}
 
               <button
                 type="submit"

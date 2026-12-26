@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { Eye, EyeOff, Package, ArrowLeft } from "lucide-react";
@@ -9,11 +8,11 @@ import "../styles/Auth.css";
 
 function Login() {
   const navigate = useNavigate();
-  const { login,googleLogin } = useAuth();
+  const { login, googleLogin } = useAuth();
 
   const [formData, setFormData] = useState({
     email: "",
-    password: ""
+    password: "",
   });
 
   const [showPassword, setShowPassword] = useState(false);
@@ -23,7 +22,7 @@ function Login() {
   const handleChange = (e) => {
     setFormData({
       ...formData,
-      [e.target.name]: e.target.value
+      [e.target.name]: e.target.value,
     });
   };
 
@@ -38,8 +37,7 @@ function Login() {
       navigate("/dashboard", { replace: true });
     } catch (error) {
       setError(
-        error.response?.data?.message ||
-        "Unable to login. Please try again."
+        error.response?.data?.message || "Unable to login. Please try again.",
       );
     } finally {
       setLoading(false);
@@ -47,44 +45,44 @@ function Login() {
   };
 
   const handleGoogleSuccess = async (credentialResponse) => {
-  setError("");
-  setLoading(true);
+    setError("");
+    setLoading(true);
 
-  try {
-    const credential = credentialResponse.credential;
+    try {
+      const credential = credentialResponse.credential;
 
-    if (!credential) {
-      throw new Error("Google did not return a valid credential");
+      if (!credential) {
+        throw new Error("Google did not return a valid credential");
+      }
+
+      await googleLogin(credential);
+
+      navigate("/dashboard", { replace: true });
+    } catch (error) {
+      setError(
+        error.response?.data?.message ||
+          error.message ||
+          "Google Sign-In failed. Please try again.",
+      );
+    } finally {
+      setLoading(false);
     }
-
-    await googleLogin(credential);
-
-    navigate("/dashboard", { replace: true });
-  } catch (error) {
-    setError(
-      error.response?.data?.message ||
-      error.message ||
-      "Google Sign-In failed. Please try again."
-    );
-  } finally {
-    setLoading(false);
-  }
-};
+  };
 
   return (
     <div className="auth-page">
-
       <Link to="/" className="auth-back-home">
         <ArrowLeft size={17} />
         Back to Home
       </Link>
 
       <div className="auth-container">
-
         <div className="auth-brand-panel">
           <Link to="/" className="auth-brand">
             <Package size={27} />
-            <span>LOGISTICS<span>.</span></span>
+            <span>
+              LOGISTICS<span>.</span>
+            </span>
           </Link>
 
           <div className="auth-brand-content">
@@ -97,9 +95,8 @@ function Login() {
             </h1>
 
             <p>
-              Manage shipments, track deliveries and
-              experience seamless international logistics
-              with one account.
+              Manage shipments, track deliveries and experience seamless
+              international logistics with one account.
             </p>
           </div>
 
@@ -109,9 +106,7 @@ function Login() {
         </div>
 
         <div className="auth-form-panel">
-
           <div className="auth-form-wrapper">
-
             <h2>Welcome Back</h2>
 
             <p className="auth-subtitle">
@@ -123,7 +118,7 @@ function Login() {
                 onSuccess={handleGoogleSuccess}
                 onError={() => setError("Google Sign-In failed")}
                 text="continue_with"
-            />
+              />
             </div>
 
             <div className="auth-divider">
@@ -131,7 +126,6 @@ function Login() {
             </div>
 
             <form onSubmit={handleSubmit}>
-
               <div className="auth-field">
                 <label htmlFor="email">Email Address</label>
 
@@ -147,17 +141,13 @@ function Login() {
               </div>
 
               <div className="auth-field">
-
                 <div className="auth-password-label">
                   <label htmlFor="password">Password</label>
 
-                  <Link to="/forgot-password">
-                    Forgot Password?
-                  </Link>
+                  <Link to="/forgot-password">Forgot Password?</Link>
                 </div>
 
                 <div className="auth-password-input">
-
                   <input
                     type={showPassword ? "text" : "password"}
                     id="password"
@@ -171,23 +161,16 @@ function Login() {
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
-                    aria-label={showPassword ? "Hide password" : "Show password"}
+                    aria-label={
+                      showPassword ? "Hide password" : "Show password"
+                    }
                   >
-                    {showPassword ? (
-                      <EyeOff size={19} />
-                    ) : (
-                      <Eye size={19} />
-                    )}
+                    {showPassword ? <EyeOff size={19} /> : <Eye size={19} />}
                   </button>
-
                 </div>
               </div>
 
-              {error && (
-                <div className="auth-error">
-                  {error}
-                </div>
-              )}
+              {error && <div className="auth-error">{error}</div>}
 
               <button
                 type="submit"
@@ -196,18 +179,14 @@ function Login() {
               >
                 {loading ? "Signing In..." : "Login to Your Account"}
               </button>
-
             </form>
 
             <p className="auth-switch">
               Don't have an account?
               <Link to="/register"> Create Account</Link>
             </p>
-
           </div>
-
         </div>
-
       </div>
     </div>
   );

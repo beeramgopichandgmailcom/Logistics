@@ -1,4 +1,3 @@
-
 const Shipment = require("../models/Shipment");
 const User = require("../models/User");
 
@@ -30,13 +29,13 @@ const createShipment = async (shipmentData, userId = null) => {
     sender: {
       name: shipmentData.senderName,
       email: senderEmail,
-      phone: shipmentData.senderPhone
+      phone: shipmentData.senderPhone,
     },
 
     receiver: {
       name: shipmentData.receiverName,
       email: shipmentData.receiverEmail,
-      phone: shipmentData.receiverPhone
+      phone: shipmentData.receiverPhone,
     },
 
     pickupAddress: {
@@ -44,7 +43,7 @@ const createShipment = async (shipmentData, userId = null) => {
       city: shipmentData.pickupCity,
       state: shipmentData.pickupState,
       pincode: shipmentData.pickupPincode,
-      country: shipmentData.pickupCountry
+      country: shipmentData.pickupCountry,
     },
 
     deliveryAddress: {
@@ -52,7 +51,7 @@ const createShipment = async (shipmentData, userId = null) => {
       city: shipmentData.deliveryCity,
       state: shipmentData.deliveryState,
       pincode: shipmentData.deliveryPincode,
-      country: shipmentData.deliveryCountry
+      country: shipmentData.deliveryCountry,
     },
 
     items: shipmentData.items,
@@ -62,7 +61,7 @@ const createShipment = async (shipmentData, userId = null) => {
     packageWidth: shipmentData.packageWidth,
     packageHeight: shipmentData.packageHeight,
 
-    packageDescription: shipmentData.packageDescription
+    packageDescription: shipmentData.packageDescription,
   });
 
   const savedShipment = await shipment.save();
@@ -85,16 +84,16 @@ const getUserShipments = async (userId) => {
   const [outgoingShipments, incomingShipments] = await Promise.all([
     Shipment.find({ createdBy: email }).sort({ createdAt: -1 }),
 
-    Shipment.find({ "receiver.email": email }).sort({ createdAt: -1 })
+    Shipment.find({ "receiver.email": email }).sort({ createdAt: -1 }),
   ]);
 
   return {
     outgoingShipments,
-    incomingShipments
+    incomingShipments,
   };
 };
 
 module.exports = {
   createShipment,
-  getUserShipments
+  getUserShipments,
 };

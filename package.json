@@ -1,0 +1,9 @@
+{
+  "devDependencies": {
+    "prettier": "^3.10.3"
+  },
+  "scripts": {
+  "format": "prettier --write \"client/src/**/*.{js,jsx,css,json}\" \"backend/src/**/*.{js,json}\"",
+  "format:check": "prettier --check \"client/src/**/*.{js,jsx,css,json}\" \"backend/src/**/*.{js,json}\""
+}
+}

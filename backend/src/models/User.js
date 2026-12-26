@@ -1,4 +1,3 @@
-
 const mongoose = require("mongoose");
 
 const userSchema = new mongoose.Schema(
@@ -6,7 +5,7 @@ const userSchema = new mongoose.Schema(
     name: {
       type: String,
       required: true,
-      trim: true
+      trim: true,
     },
 
     email: {
@@ -14,39 +13,39 @@ const userSchema = new mongoose.Schema(
       required: true,
       unique: true,
       lowercase: true,
-      trim: true
+      trim: true,
     },
 
     password: {
       type: String,
-      default: null
+      default: null,
     },
 
     googleId: {
       type: String,
       default: null,
-      sparse: true
+      sparse: true,
     },
 
     authProvider: {
       type: String,
       enum: ["Local", "Google"],
-      default: "Local"
+      default: "Local",
     },
 
     resetPasswordToken: {
       type: String,
-      default: null
+      default: null,
     },
 
     resetPasswordExpires: {
       type: Date,
-      default: null
-    }
+      default: null,
+    },
   },
   {
-    timestamps: true
-  }
+    timestamps: true,
+  },
 );
 
 module.exports = mongoose.model("User", userSchema);

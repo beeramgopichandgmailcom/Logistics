@@ -1,15 +1,8 @@
-
 import { useState } from "react";
 import { Link, NavLink } from "react-router-dom";
-import {
-  Package,
-  Menu,
-  X,
-  Search,
-  Truck
-} from "lucide-react";
+import { Package, Menu, X, Search, Truck } from "lucide-react";
 
-import '../index.css'
+import "../index.css";
 
 function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -19,7 +12,7 @@ function Navbar() {
   const closeMenu = () => setMenuOpen(false);
 
   const toggleTracking = () => {
-    setTrackingOpen(prev => !prev);
+    setTrackingOpen((prev) => !prev);
     setMenuOpen(false);
   };
 
@@ -36,11 +29,21 @@ function Navbar() {
         </Link>
 
         <nav className={`nav-links ${menuOpen ? "nav-links-open" : ""}`}>
-          <NavLink to="/" onClick={closeMenu}>Home</NavLink>
-          <a href="/#services" onClick={closeMenu}>Services</a>
-          <NavLink to="/logistics" onClick={closeMenu}>Logistics</NavLink>
-          <a href="/#about" onClick={closeMenu}>About Us</a>
-          <a href="/#contact" onClick={closeMenu}>Contact</a>
+          <NavLink to="/" onClick={closeMenu}>
+            Home
+          </NavLink>
+          <a href="/#services" onClick={closeMenu}>
+            Services
+          </a>
+          <NavLink to="/logistics" onClick={closeMenu}>
+            Logistics
+          </NavLink>
+          <a href="/#about" onClick={closeMenu}>
+            About Us
+          </a>
+          <a href="/#contact" onClick={closeMenu}>
+            Contact
+          </a>
 
           <button
             type="button"
@@ -59,7 +62,7 @@ function Navbar() {
         <button
           type="button"
           className="mobile-menu-btn"
-          onClick={() => setMenuOpen(prev => !prev)}
+          onClick={() => setMenuOpen((prev) => !prev)}
           aria-label={menuOpen ? "Close menu" : "Open menu"}
         >
           {menuOpen ? <X size={25} /> : <Menu size={25} />}

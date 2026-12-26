@@ -1,4 +1,3 @@
-
 const nodemailer = require("nodemailer");
 
 // Gmail SMTP transporter
@@ -8,8 +7,8 @@ const transporter = nodemailer.createTransport({
   secure: false,
   auth: {
     user: process.env.SMTP_USER,
-    pass: process.env.SMTP_PASS
-  }
+    pass: process.env.SMTP_PASS,
+  },
 });
 
 // Verify Gmail SMTP connection
@@ -26,13 +25,12 @@ const verifyEmailConnection = async () => {
 
 // Send password reset email
 const sendPasswordResetEmail = async (email, resetToken, userName) => {
-  const resetUrl =
-    `${process.env.CLIENT_URL}/reset-password/${encodeURIComponent(resetToken)}`;
+  const resetUrl = `${process.env.CLIENT_URL}/reset-password/${encodeURIComponent(resetToken)}`;
 
   const mailOptions = {
     from: {
       name: process.env.EMAIL_FROM_NAME || "LOGISTICS",
-      address: process.env.EMAIL_FROM || process.env.SMTP_USER
+      address: process.env.EMAIL_FROM || process.env.SMTP_USER,
     },
     to: email,
     subject: "Reset Your Logistics Account Password",
@@ -91,7 +89,7 @@ LOGISTICS Team
           LOGISTICS Team
         </p>
       </div>
-    `
+    `,
   };
 
   return transporter.sendMail(mailOptions);
@@ -99,5 +97,5 @@ LOGISTICS Team
 
 module.exports = {
   verifyEmailConnection,
-  sendPasswordResetEmail
+  sendPasswordResetEmail,
 };

@@ -1,4 +1,3 @@
-
 const express = require("express");
 const cors = require("cors");
 require("dotenv").config();
@@ -20,8 +19,8 @@ const locationCache = new Map();
 app.use(
   cors({
     origin: "http://localhost:5173",
-    credentials: true
-  })
+    credentials: true,
+  }),
 );
 
 app.use(express.json());
@@ -38,10 +37,8 @@ app.get("/api/health", (req, res) => {
     database: {
       name: mongoose.connection.name || null,
       status:
-        mongoose.connection.readyState === 1
-          ? "connected"
-          : "disconnected"
-    }
+        mongoose.connection.readyState === 1 ? "connected" : "disconnected",
+    },
   });
 });
 
@@ -59,8 +56,8 @@ const fetchLocationData = async (apiPath) => {
   const response = await fetch(`${CSC_BASE_URL}${apiPath}`, {
     method: "GET",
     headers: {
-      "X-CSCAPI-KEY": process.env.CSC_API_KEY
-    }
+      "X-CSCAPI-KEY": process.env.CSC_API_KEY,
+    },
   });
 
   if (!response.ok) {
@@ -74,7 +71,7 @@ const fetchLocationData = async (apiPath) => {
   // Cache successful responses for 24 hours
   locationCache.set(cacheKey, {
     data,
-    expiresAt: Date.now() + CACHE_DURATION
+    expiresAt: Date.now() + CACHE_DURATION,
   });
 
   return data;
@@ -88,14 +85,14 @@ app.get("/api/locations/countries", async (req, res) => {
     res.status(200).json({
       success: true,
       count: countries.length,
-      data: countries
+      data: countries,
     });
   } catch (error) {
     console.error("Countries API Error:", error.message);
 
     res.status(error.status === 401 ? 500 : 502).json({
       success: false,
-      message: "Unable to fetch countries"
+      message: "Unable to fetch countries",
     });
   }
 });
@@ -111,25 +108,23 @@ app.get("/api/locations/:countryCode/states", async (req, res) => {
     if (!isValidCountryCode(countryCode)) {
       return res.status(400).json({
         success: false,
-        message: "Invalid country code"
+        message: "Invalid country code",
       });
     }
 
-    const states = await fetchLocationData(
-      `/countries/${countryCode}/states`
-    );
+    const states = await fetchLocationData(`/countries/${countryCode}/states`);
 
     res.status(200).json({
       success: true,
       count: states.length,
-      data: states
+      data: states,
     });
   } catch (error) {
     console.error("States API Error:", error.message);
 
     res.status(error.status === 401 ? 500 : 502).json({
       success: false,
-      message: "Unable to fetch states"
+      message: "Unable to fetch states",
     });
   }
 });
@@ -142,30 +137,28 @@ app.get("/api/locations/:countryCode/cities", async (req, res) => {
     if (!isValidCountryCode(countryCode)) {
       return res.status(400).json({
         success: false,
-        message: "Invalid country code"
+        message: "Invalid country code",
       });
     }
 
-    const cities = await fetchLocationData(
-      `/countries/${countryCode}/cities`
-    );
+    const cities = await fetchLocationData(`/countries/${countryCode}/cities`);
 
     res.status(200).json({
       success: true,
       count: cities.length,
-      data: cities
+      data: cities,
     });
   } catch (error) {
     console.error("Country Cities API Error:", {
-  message: error.message,
-  status: error.status
-});
+      message: error.message,
+      status: error.status,
+    });
 
-res.status(error.status || 502).json({
-  success: false,
-  message: "Unable to fetch cities",
-  providerStatus: error.status || null
-});
+    res.status(error.status || 502).json({
+      success: false,
+      message: "Unable to fetch cities",
+      providerStatus: error.status || null,
+    });
   }
 });
 // 3. Get cities of a state
@@ -176,34 +169,31 @@ app.get(
       const countryCode = req.params.countryCode.toUpperCase();
       const stateCode = req.params.stateCode.toUpperCase();
 
-      if (
-        !isValidCountryCode(countryCode) ||
-        !/^[A-Z0-9-]+$/.test(stateCode)
-      ) {
+      if (!isValidCountryCode(countryCode) || !/^[A-Z0-9-]+$/.test(stateCode)) {
         return res.status(400).json({
           success: false,
-          message: "Invalid country or state code"
+          message: "Invalid country or state code",
         });
       }
 
       const cities = await fetchLocationData(
-        `/countries/${countryCode}/states/${stateCode}/cities`
+        `/countries/${countryCode}/states/${stateCode}/cities`,
       );
 
       res.status(200).json({
         success: true,
         count: cities.length,
-        data: cities
+        data: cities,
       });
     } catch (error) {
       console.error("Cities API Error:", error.message);
 
       res.status(error.status === 401 ? 500 : 502).json({
         success: false,
-        message: "Unable to fetch cities"
+        message: "Unable to fetch cities",
       });
     }
-  }
+  },
 );
 
 // Start server

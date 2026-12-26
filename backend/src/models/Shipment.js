@@ -1,4 +1,3 @@
-
 const mongoose = require("mongoose");
 const crypto = require("crypto");
 
@@ -8,7 +7,7 @@ const itemSchema = new mongoose.Schema(
     itemName: {
       type: String,
       required: [true, "Item name is required"],
-      trim: true
+      trim: true,
     },
     quantity: {
       type: Number,
@@ -16,11 +15,11 @@ const itemSchema = new mongoose.Schema(
       min: [1, "Quantity must be at least 1"],
       validate: {
         validator: Number.isInteger,
-        message: "Quantity must be a whole number"
-      }
-    }
+        message: "Quantity must be a whole number",
+      },
+    },
   },
-  { _id: false }
+  { _id: false },
 );
 
 // Sender and receiver contact details
@@ -29,20 +28,20 @@ const contactSchema = new mongoose.Schema(
     name: {
       type: String,
       required: true,
-      trim: true
+      trim: true,
     },
     email: {
       type: String,
       trim: true,
-      lowercase: true
+      lowercase: true,
     },
     phone: {
       type: String,
       required: true,
-      trim: true
-    }
+      trim: true,
+    },
   },
-  { _id: false }
+  { _id: false },
 );
 
 // Pickup and delivery addresses
@@ -51,31 +50,31 @@ const addressSchema = new mongoose.Schema(
     address: {
       type: String,
       required: true,
-      trim: true
+      trim: true,
     },
     city: {
       type: String,
       required: true,
-      trim: true
+      trim: true,
     },
     state: {
       type: String,
       default: "",
-      trim: true
+      trim: true,
     },
     pincode: {
       type: String,
       required: true,
-      trim: true
+      trim: true,
     },
     country: {
       type: String,
       required: true,
       uppercase: true,
-      trim: true
-    }
+      trim: true,
+    },
   },
-  { _id: false }
+  { _id: false },
 );
 
 // Main Shipment Schema
@@ -85,80 +84,80 @@ const shipmentSchema = new mongoose.Schema(
       type: String,
       unique: true,
       index: true,
-      immutable: true
+      immutable: true,
     },
 
     createdBy: {
-  type: String,
-  required: true,
-  trim: true,
-  default: "Guest",
-  index: true
-},
+      type: String,
+      required: true,
+      trim: true,
+      default: "Guest",
+      index: true,
+    },
 
     createdByUser: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "User",
-      default: null
+      default: null,
     },
 
     sender: {
       type: contactSchema,
-      required: true
+      required: true,
     },
 
     receiver: {
       type: contactSchema,
-      required: true
+      required: true,
     },
 
     pickupAddress: {
       type: addressSchema,
-      required: true
+      required: true,
     },
 
     deliveryAddress: {
       type: addressSchema,
-      required: true
+      required: true,
     },
 
     items: {
       type: [itemSchema],
       required: true,
       validate: {
-        validator: items => items.length > 0,
-        message: "At least one shipment item is required"
-      }
+        validator: (items) => items.length > 0,
+        message: "At least one shipment item is required",
+      },
     },
 
     packageWeight: {
       type: Number,
       required: true,
-      min: [0.01, "Package weight must be greater than zero"]
+      min: [0.01, "Package weight must be greater than zero"],
     },
 
     packageLength: {
       type: Number,
       required: true,
-      min: [0.01, "Package length must be greater than zero"]
+      min: [0.01, "Package length must be greater than zero"],
     },
 
     packageWidth: {
       type: Number,
       required: true,
-      min: [0.01, "Package width must be greater than zero"]
+      min: [0.01, "Package width must be greater than zero"],
     },
 
     packageHeight: {
       type: Number,
       required: true,
-      min: [0.01, "Package height must be greater than zero"]
+      min: [0.01, "Package height must be greater than zero"],
     },
 
     packageDescription: {
       type: String,
       trim: true,
-      default: ""
+      default: "",
     },
 
     status: {
@@ -170,15 +169,15 @@ const shipmentSchema = new mongoose.Schema(
         "In Transit",
         "Out for Delivery",
         "Delivered",
-        "Cancelled"
+        "Cancelled",
       ],
-      default: "Shipment Created"
-    }
+      default: "Shipment Created",
+    },
   },
 
-  { 
-    timestamps: true
-  }
+  {
+    timestamps: true,
+  },
 );
 shipmentSchema.index({ "receiver.email": 1 });
 // Generate a Shipment ID automatically if one isn't supplied
@@ -189,19 +188,16 @@ shipmentSchema.pre("validate", function () {
     const datePart = [
       now.getFullYear(),
       String(now.getMonth() + 1).padStart(2, "0"),
-      String(now.getDate()).padStart(2, "0")
+      String(now.getDate()).padStart(2, "0"),
     ].join("");
 
     const timePart = [
       String(now.getHours()).padStart(2, "0"),
       String(now.getMinutes()).padStart(2, "0"),
-      String(now.getSeconds()).padStart(2, "0")
+      String(now.getSeconds()).padStart(2, "0"),
     ].join("");
 
-    const randomPart = crypto
-      .randomBytes(4)
-      .toString("hex")
-      .toUpperCase();
+    const randomPart = crypto.randomBytes(4).toString("hex").toUpperCase();
 
     this.shipmentId = `LOG-${datePart}-${timePart}-${randomPart}`;
   }

@@ -1,10 +1,4 @@
-
-import {
-  createContext,
-  useContext,
-  useEffect,
-  useState
-} from "react";
+import { createContext, useContext, useEffect, useState } from "react";
 
 import authService from "../services/authService";
 
@@ -51,7 +45,7 @@ export const AuthProvider = ({ children }) => {
     const response = await authService.googleLogin(credential);
     setUser(response.data.user);
     return response;
-};
+  };
   // Logout
   const logout = async () => {
     await authService.logout();
@@ -65,14 +59,10 @@ export const AuthProvider = ({ children }) => {
     login,
     register,
     googleLogin,
-    logout
+    logout,
   };
 
-  return (
-    <AuthContext.Provider value={value}>
-      {children}
-    </AuthContext.Provider>
-  );
+  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 };
 
 // Custom hook

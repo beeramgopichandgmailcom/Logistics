@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Package, ArrowLeft, Mail } from "lucide-react";
@@ -24,12 +23,12 @@ function ForgotPassword() {
 
       setSuccess(
         response.message ||
-        "If an account exists with this email, a password reset link has been sent."
+          "If an account exists with this email, a password reset link has been sent.",
       );
     } catch (error) {
       setError(
         error.response?.data?.message ||
-        "Unable to process your request. Please try again."
+          "Unable to process your request. Please try again.",
       );
     } finally {
       setLoading(false);
@@ -47,7 +46,9 @@ function ForgotPassword() {
         <div className="auth-brand-panel">
           <Link to="/" className="auth-brand">
             <Package size={27} />
-            <span>LOGISTICS<span>.</span></span>
+            <span>
+              LOGISTICS<span>.</span>
+            </span>
           </Link>
 
           <div className="auth-brand-content">
@@ -60,10 +61,8 @@ function ForgotPassword() {
             </h1>
 
             <p>
-              Forgot your password? Don't worry.
-              Enter your registered email address
-              and we'll send you a secure password
-              reset link.
+              Forgot your password? Don't worry. Enter your registered email
+              address and we'll send you a secure password reset link.
             </p>
           </div>
 
@@ -77,8 +76,8 @@ function ForgotPassword() {
             <h2>Forgot Password?</h2>
 
             <p className="auth-subtitle">
-              Enter your registered email address to receive
-              a password reset link.
+              Enter your registered email address to receive a password reset
+              link.
             </p>
 
             <form onSubmit={handleSubmit}>
@@ -95,17 +94,9 @@ function ForgotPassword() {
                 />
               </div>
 
-              {error && (
-                <div className="auth-error">
-                  {error}
-                </div>
-              )}
+              {error && <div className="auth-error">{error}</div>}
 
-              {success && (
-                <div className="auth-success">
-                  {success}
-                </div>
-              )}
+              {success && <div className="auth-success">{success}</div>}
 
               <button
                 type="submit"

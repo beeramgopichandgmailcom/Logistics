@@ -1,4 +1,3 @@
-
 const authService = require("../services/authService");
 const { sendPasswordResetEmail } = require("../utils/emailService");
 // Cookie configuration
@@ -7,7 +6,7 @@ const cookieOptions = {
   secure: process.env.NODE_ENV === "production",
   sameSite: "lax",
   maxAge: 7 * 24 * 60 * 60 * 1000,
-  path: "/"
+  path: "/",
 };
 
 // Remove sensitive fields from user response
@@ -16,7 +15,7 @@ const formatUser = (user) => ({
   name: user.name,
   email: user.email,
   authProvider: user.authProvider,
-  createdAt: user.createdAt
+  createdAt: user.createdAt,
 });
 
 // REGISTER
@@ -34,28 +33,28 @@ const register = async (req, res) => {
     ) {
       return res.status(400).json({
         success: false,
-        message: "Name, email and password are required"
+        message: "Name, email and password are required",
       });
     }
 
     if (password.length < 8) {
       return res.status(400).json({
         success: false,
-        message: "Password must contain at least 8 characters"
+        message: "Password must contain at least 8 characters",
       });
     }
 
     if (password.length > 72) {
       return res.status(400).json({
         success: false,
-        message: "Password must not exceed 72 characters"
+        message: "Password must not exceed 72 characters",
       });
     }
 
     const user = await authService.registerUser({
       name,
       email,
-      password
+      password,
     });
 
     const token = authService.generateAuthToken(user._id);
@@ -66,17 +65,15 @@ const register = async (req, res) => {
       success: true,
       message: "Account created successfully",
       data: {
-        user: formatUser(user)
-      }
+        user: formatUser(user),
+      },
     });
   } catch (error) {
     console.error("Registration Error:", error.message);
 
     return res.status(error.statusCode || 500).json({
       success: false,
-      message: error.statusCode
-        ? error.message
-        : "Unable to create account"
+      message: error.statusCode ? error.message : "Unable to create account",
     });
   }
 };
@@ -94,13 +91,13 @@ const login = async (req, res) => {
     ) {
       return res.status(400).json({
         success: false,
-        message: "Email and password are required"
+        message: "Email and password are required",
       });
     }
 
     const user = await authService.loginUser({
       email,
-      password
+      password,
     });
 
     const token = authService.generateAuthToken(user._id);
@@ -111,17 +108,15 @@ const login = async (req, res) => {
       success: true,
       message: "Login successful",
       data: {
-        user: formatUser(user)
-      }
+        user: formatUser(user),
+      },
     });
   } catch (error) {
     console.error("Login Error:", error.message);
 
     return res.status(error.statusCode || 500).json({
       success: false,
-      message: error.statusCode
-        ? error.message
-        : "Unable to login"
+      message: error.statusCode ? error.message : "Unable to login",
     });
   }
 };
@@ -133,7 +128,7 @@ const forgotPassword = async (req, res) => {
     if (!email || typeof email !== "string") {
       return res.status(400).json({
         success: false,
-        message: "Please provide a valid email address"
+        message: "Please provide a valid email address",
       });
     }
 
@@ -144,7 +139,7 @@ const forgotPassword = async (req, res) => {
       await sendPasswordResetEmail(
         result.user.email,
         result.resetToken,
-        result.user.name
+        result.user.name,
       );
     }
 
@@ -152,15 +147,14 @@ const forgotPassword = async (req, res) => {
     return res.status(200).json({
       success: true,
       message:
-        "If an account exists with this email, a password reset link has been sent."
+        "If an account exists with this email, a password reset link has been sent.",
     });
-
   } catch (error) {
     console.error("Forgot password error:", error.message);
 
     return res.status(500).json({
       success: false,
-      message: "Unable to process your request. Please try again later."
+      message: "Unable to process your request. Please try again later.",
     });
   }
 };
@@ -177,21 +171,21 @@ const resetPassword = async (req, res) => {
     ) {
       return res.status(400).json({
         success: false,
-        message: "Reset token and new password are required"
+        message: "Reset token and new password are required",
       });
     }
 
     if (password.length < 8) {
       return res.status(400).json({
         success: false,
-        message: "Password must contain at least 8 characters"
+        message: "Password must contain at least 8 characters",
       });
     }
 
     if (password.length > 72) {
       return res.status(400).json({
         success: false,
-        message: "Password must not exceed 72 characters"
+        message: "Password must not exceed 72 characters",
       });
     }
 
@@ -199,17 +193,14 @@ const resetPassword = async (req, res) => {
 
     return res.status(200).json({
       success: true,
-      message: "Password has been reset successfully. Please log in."
+      message: "Password has been reset successfully. Please log in.",
     });
-
   } catch (error) {
     console.error("Reset Password Error:", error.message);
 
     return res.status(error.statusCode || 500).json({
       success: false,
-      message: error.statusCode
-        ? error.message
-        : "Unable to reset password"
+      message: error.statusCode ? error.message : "Unable to reset password",
     });
   }
 };
@@ -221,7 +212,7 @@ const googleLogin = async (req, res) => {
     if (!credential || typeof credential !== "string") {
       return res.status(400).json({
         success: false,
-        message: "Google credential is required"
+        message: "Google credential is required",
       });
     }
 
@@ -235,18 +226,17 @@ const googleLogin = async (req, res) => {
       success: true,
       message: "Google authentication successful",
       data: {
-        user: formatUser(user)
-      }
+        user: formatUser(user),
+      },
     });
   } catch (error) {
     console.error("Google authentication error:", error);
 
     return res.status(error.statusCode || 500).json({
       success: false,
-      message:
-        error.statusCode
-          ? error.message
-          : "Unable to authenticate with Google"
+      message: error.statusCode
+        ? error.message
+        : "Unable to authenticate with Google",
     });
   }
 };
@@ -259,13 +249,13 @@ const getMe = async (req, res) => {
     return res.status(200).json({
       success: true,
       data: {
-        user: formatUser(user)
-      }
+        user: formatUser(user),
+      },
     });
   } catch (error) {
     return res.status(error.statusCode || 500).json({
       success: false,
-      message: error.message || "Unable to retrieve user"
+      message: error.message || "Unable to retrieve user",
     });
   }
 };
@@ -276,12 +266,12 @@ const logout = (req, res) => {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
     sameSite: "lax",
-    path: "/"
+    path: "/",
   });
 
   return res.status(200).json({
     success: true,
-    message: "Logged out successfully"
+    message: "Logged out successfully",
   });
 };
 
@@ -292,5 +282,5 @@ module.exports = {
   getMe,
   logout,
   forgotPassword,
-  resetPassword
+  resetPassword,
 };

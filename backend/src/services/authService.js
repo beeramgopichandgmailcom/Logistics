@@ -1,4 +1,3 @@
-
 const User = require("../models/User");
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
@@ -11,7 +10,7 @@ const registerUser = async ({ name, email, password }) => {
   const normalizedEmail = email.toLowerCase().trim();
 
   const existingUser = await User.findOne({
-    email: normalizedEmail
+    email: normalizedEmail,
   });
 
   if (existingUser) {
@@ -26,7 +25,7 @@ const registerUser = async ({ name, email, password }) => {
     name: name.trim(),
     email: normalizedEmail,
     password: hashedPassword,
-    authProvider: "Local"
+    authProvider: "Local",
   });
 
   return user;
@@ -37,7 +36,7 @@ const loginUser = async ({ email, password }) => {
   const normalizedEmail = email.toLowerCase().trim();
 
   const user = await User.findOne({
-    email: normalizedEmail
+    email: normalizedEmail,
   });
 
   if (!user || !user.password) {
@@ -46,10 +45,7 @@ const loginUser = async ({ email, password }) => {
     throw error;
   }
 
-  const isPasswordValid = await bcrypt.compare(
-    password,
-    user.password
-  );
+  const isPasswordValid = await bcrypt.compare(password, user.password);
 
   if (!isPasswordValid) {
     const error = new Error("Invalid email or password");
@@ -65,7 +61,7 @@ const forgotPassword = async (email) => {
   const normalizedEmail = email.toLowerCase().trim();
 
   const user = await User.findOne({
-    email: normalizedEmail
+    email: normalizedEmail,
   });
 
   // Do not reveal whether an account exists
@@ -91,28 +87,23 @@ const forgotPassword = async (email) => {
 
   return {
     user,
-    resetToken
+    resetToken,
   };
 };
 
 // Reset user password
 const resetPassword = async (token, newPassword) => {
   // Hash the token received from the reset link
-  const hashedToken = crypto
-    .createHash("sha256")
-    .update(token)
-    .digest("hex");
+  const hashedToken = crypto.createHash("sha256").update(token).digest("hex");
 
   // Find user with a valid, unexpired token
   const user = await User.findOne({
     resetPasswordToken: hashedToken,
-    resetPasswordExpires: { $gt: Date.now() }
+    resetPasswordExpires: { $gt: Date.now() },
   });
 
   if (!user) {
-    const error = new Error(
-      "Password reset link is invalid or has expired"
-    );
+    const error = new Error("Password reset link is invalid or has expired");
 
     error.statusCode = 400;
     throw error;
@@ -141,7 +132,7 @@ const authenticateWithGoogle = async (idToken) => {
   try {
     const ticket = await googleClient.verifyIdToken({
       idToken,
-      audience: process.env.GOOGLE_CLIENT_ID
+      audience: process.env.GOOGLE_CLIENT_ID,
     });
 
     payload = ticket.getPayload();
@@ -176,7 +167,7 @@ const authenticateWithGoogle = async (idToken) => {
     // Prevent linking a different Google account to an existing account
     if (user.googleId && user.googleId !== googleId) {
       const error = new Error(
-        "This email is already linked to another Google account"
+        "This email is already linked to another Google account",
       );
       error.statusCode = 409;
       throw error;
@@ -195,7 +186,7 @@ const authenticateWithGoogle = async (idToken) => {
     email,
     googleId,
     password: null,
-    authProvider: "Google"
+    authProvider: "Google",
   });
 
   return user;
@@ -207,17 +198,13 @@ const generateAuthToken = (userId) => {
     throw new Error("JWT_SECRET is missing in environment variables");
   }
 
-  return jwt.sign(
-    { userId },
-    process.env.JWT_SECRET,
-    { expiresIn: "7d" }
-  );
+  return jwt.sign({ userId }, process.env.JWT_SECRET, { expiresIn: "7d" });
 };
 
 // Find authenticated user
 const getUserById = async (userId) => {
   const user = await User.findById(userId).select(
-    "-password -resetPasswordToken -resetPasswordExpires"
+    "-password -resetPasswordToken -resetPasswordExpires",
   );
 
   if (!user) {
@@ -236,5 +223,5 @@ module.exports = {
   generateAuthToken,
   getUserById,
   forgotPassword,
-  resetPassword
+  resetPassword,
 };

@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import {
@@ -9,7 +8,7 @@ import {
   RefreshCw,
   ArrowRight,
   Truck,
-  LogOut
+  LogOut,
 } from "lucide-react";
 
 import { getUserShipments } from "../services/dashboardService";
@@ -21,7 +20,7 @@ const Dashboard = () => {
   const navigate = useNavigate();
   const { user, logout } = useAuth();
 
-const [loggingOut, setLoggingOut] = useState(false);
+  const [loggingOut, setLoggingOut] = useState(false);
 
   const [outgoingShipments, setOutgoingShipments] = useState([]);
   const [incomingShipments, setIncomingShipments] = useState([]);
@@ -35,39 +34,35 @@ const [loggingOut, setLoggingOut] = useState(false);
 
       const response = await getUserShipments();
 
-      setOutgoingShipments(
-        response.data.outgoingShipments || []
-      );
+      setOutgoingShipments(response.data.outgoingShipments || []);
 
-      setIncomingShipments(
-        response.data.incomingShipments || []
-      );
+      setIncomingShipments(response.data.incomingShipments || []);
     } catch (err) {
       console.error("Dashboard Error:", err);
 
       setError(
         err.response?.data?.message ||
-        "Unable to load your shipments. Please try again."
+          "Unable to load your shipments. Please try again.",
       );
     } finally {
       setLoading(false);
     }
   };
   const handleLogout = async () => {
-  try {
-    setLoggingOut(true);
+    try {
+      setLoggingOut(true);
 
-    await logout();
+      await logout();
 
-    navigate("/logistics", { replace: true });
-  } catch (error) {
-    console.error("Logout Error:", error);
+      navigate("/logistics", { replace: true });
+    } catch (error) {
+      console.error("Logout Error:", error);
 
-    setError("Unable to logout. Please try again.");
-  } finally {
-    setLoggingOut(false);
-  }
-};
+      setError("Unable to logout. Please try again.");
+    } finally {
+      setLoggingOut(false);
+    }
+  };
 
   useEffect(() => {
     fetchShipments();
@@ -83,7 +78,7 @@ const [loggingOut, setLoggingOut] = useState(false);
     return new Date(date).toLocaleDateString("en-IN", {
       day: "numeric",
       month: "short",
-      year: "numeric"
+      year: "numeric",
     });
   };
 
@@ -112,7 +107,9 @@ const [loggingOut, setLoggingOut] = useState(false);
                 <span>{shipment.shipmentId}</span>
               </div>
 
-              <span className={`shipment-status ${getStatusClass(shipment.status)}`}>
+              <span
+                className={`shipment-status ${getStatusClass(shipment.status)}`}
+              >
                 {shipment.status}
               </span>
             </div>
@@ -147,50 +144,42 @@ const [loggingOut, setLoggingOut] = useState(false);
     );
   };
 
-  const totalInTransit = [
-    ...outgoingShipments,
-    ...incomingShipments
-  ].filter(
-    shipment => shipment.status?.toLowerCase() === "in transit"
+  const totalInTransit = [...outgoingShipments, ...incomingShipments].filter(
+    (shipment) => shipment.status?.toLowerCase() === "in transit",
   ).length;
 
   return (
     <div className="dashboard-page">
       <div className="dashboard-container">
-
         {/* Dashboard Header */}
-<div className="dashboard-header">
-  <div>
-    <span className="dashboard-greeting">
-      Welcome back,
-    </span>
+        <div className="dashboard-header">
+          <div>
+            <span className="dashboard-greeting">Welcome back,</span>
 
-    <h1>{user?.name || "User"}!</h1>
+            <h1>{user?.name || "User"}!</h1>
 
-    <p>Manage and track all your shipments in one place.</p>
-  </div>
+            <p>Manage and track all your shipments in one place.</p>
+          </div>
 
-  <div className="dashboard-header-actions">
+          <div className="dashboard-header-actions">
+            <button
+              className="create-shipment-btn"
+              onClick={() => navigate("/dashboard/shipments/new")}
+            >
+              <Plus size={19} />
+              Create New Shipment
+            </button>
 
-    <button
-      className="create-shipment-btn"
-      onClick={() => navigate("/dashboard/shipments/new")}
-    >
-      <Plus size={19} />
-      Create New Shipment
-    </button>
-
-    <button
-      className="dashboard-logout-btn"
-      onClick={handleLogout}
-      disabled={loggingOut}
-    >
-      <LogOut size={18} />
-      {loggingOut ? "Logging Out..." : "Logout"}
-    </button>
-
-  </div>
-</div>
+            <button
+              className="dashboard-logout-btn"
+              onClick={handleLogout}
+              disabled={loggingOut}
+            >
+              <LogOut size={18} />
+              {loggingOut ? "Logging Out..." : "Logout"}
+            </button>
+          </div>
+        </div>
 
         {/* Summary Cards */}
         <div className="dashboard-stats">
@@ -281,7 +270,6 @@ const [loggingOut, setLoggingOut] = useState(false);
             </button>
           </div>
         )}
-
       </div>
     </div>
   );

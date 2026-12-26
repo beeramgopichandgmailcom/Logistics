@@ -1,4 +1,3 @@
-
 import { Link } from "react-router-dom";
 import {
   ArrowRight,
@@ -7,7 +6,7 @@ import {
   Globe,
   ShieldCheck,
   MapPin,
-  Clock
+  Clock,
 } from "lucide-react";
 
 import Navbar from "../components/Navbar";
@@ -34,9 +33,8 @@ function Home() {
             </h1>
 
             <p>
-              Reliable shipping solutions designed to move
-              your packages across cities and borders.
-              Fast, secure and always connected.
+              Reliable shipping solutions designed to move your packages across
+              cities and borders. Fast, secure and always connected.
             </p>
 
             <div className="hero-actions">
@@ -106,21 +104,27 @@ function Home() {
               <Package size={30} />
               <h3>Parcel Shipping</h3>
               <p>Send packages securely to your desired destination.</p>
-              <Link to="/logistics">Explore <ArrowRight size={15}/></Link>
+              <Link to="/logistics">
+                Explore <ArrowRight size={15} />
+              </Link>
             </div>
 
             <div className="service-card">
               <Truck size={30} />
               <h3>Freight Shipping</h3>
               <p>Efficient transportation for large and heavy shipments.</p>
-              <Link to="/logistics">Explore <ArrowRight size={15}/></Link>
+              <Link to="/logistics">
+                Explore <ArrowRight size={15} />
+              </Link>
             </div>
 
             <div className="service-card">
               <Globe size={30} />
               <h3>International Shipping</h3>
               <p>Connect destinations with cross-border delivery solutions.</p>
-              <Link to="/logistics">Explore <ArrowRight size={15}/></Link>
+              <Link to="/logistics">
+                Explore <ArrowRight size={15} />
+              </Link>
             </div>
           </div>
         </section>
@@ -129,13 +133,13 @@ function Home() {
           <h2>Ready to send something?</h2>
           <p>Let us take care of your delivery.</p>
           <Link to="/logistics" className="primary-btn">
-            Ship With Us <ArrowRight size={18}/>
+            Ship With Us <ArrowRight size={18} />
           </Link>
         </section>
 
         <footer id="contact">
           <div className="brand">
-            <Package size={22}/>
+            <Package size={22} />
             LOGISTICS<span className="brand-dot">.</span>
           </div>
           <p>© 2026 Logistics. All rights reserved.</p>

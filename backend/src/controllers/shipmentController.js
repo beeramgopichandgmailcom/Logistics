@@ -1,4 +1,3 @@
-
 const shipmentService = require("../services/shipmentService");
 
 // Create Guest Shipment
@@ -13,8 +12,8 @@ const createShipment = async (req, res) => {
         shipmentId: shipment.shipmentId,
         status: shipment.status,
         createdAt: shipment.createdAt,
-        shipment
-      }
+        shipment,
+      },
     });
   } catch (error) {
     return handleShipmentError(error, res);
@@ -24,10 +23,7 @@ const createShipment = async (req, res) => {
 // Create Shipment for Logged-in User
 const createUserShipment = async (req, res) => {
   try {
-    const shipment = await shipmentService.createShipment(
-      req.body,
-      req.userId
-    );
+    const shipment = await shipmentService.createShipment(req.body, req.userId);
 
     return res.status(201).json({
       success: true,
@@ -36,8 +32,8 @@ const createUserShipment = async (req, res) => {
         shipmentId: shipment.shipmentId,
         status: shipment.status,
         createdAt: shipment.createdAt,
-        shipment
-      }
+        shipment,
+      },
     });
   } catch (error) {
     return handleShipmentError(error, res);
@@ -52,7 +48,7 @@ const getUserShipments = async (req, res) => {
     return res.status(200).json({
       success: true,
       message: "Shipments retrieved successfully",
-      data: shipments
+      data: shipments,
     });
   } catch (error) {
     console.error("Get User Shipments Error:", error);
@@ -69,32 +65,32 @@ const handleShipmentError = (error, res) => {
     return res.status(400).json({
       success: false,
       message: "Shipment validation failed",
-      errors: Object.values(error.errors).map(item => item.message)
+      errors: Object.values(error.errors).map((item) => item.message),
     });
   }
 
   if (error.code === 11000) {
     return res.status(409).json({
       success: false,
-      message: "Shipment ID already exists. Please try again."
+      message: "Shipment ID already exists. Please try again.",
     });
   }
 
   if (error.statusCode) {
     return res.status(error.statusCode).json({
       success: false,
-      message: error.message
+      message: error.message,
     });
   }
 
   return res.status(500).json({
     success: false,
-    message: "Unable to process shipment request"
+    message: "Unable to process shipment request",
   });
 };
 
 module.exports = {
   createShipment,
   createUserShipment,
-  getUserShipments
+  getUserShipments,
 };

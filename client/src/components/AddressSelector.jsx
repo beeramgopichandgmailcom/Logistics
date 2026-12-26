@@ -1,16 +1,10 @@
-
 import { useEffect, useState } from "react";
 import axios from "axios";
 import Select from "react-select";
 
 const API_URL = "http://localhost:5000/api/locations";
 
-const AddressSelector = ({
-  prefix,
-  formData,
-  updateField,
-  errors
-}) => {
+const AddressSelector = ({ prefix, formData, updateField, errors }) => {
   const countryField = `${prefix}Country`;
   const stateField = `${prefix}State`;
   const cityField = `${prefix}City`;
@@ -40,8 +34,8 @@ const AddressSelector = ({
         setCountries(
           (response.data.data || []).map((country) => ({
             value: country.iso2,
-            label: country.name
-          }))
+            label: country.name,
+          })),
         );
       } catch (error) {
         console.error("Countries fetch error:", error);
@@ -73,7 +67,7 @@ const AddressSelector = ({
         setCities([]);
 
         const response = await axios.get(
-          `${API_URL}/${selectedCountry}/states`
+          `${API_URL}/${selectedCountry}/states`,
         );
 
         if (cancelled) return;
@@ -83,8 +77,8 @@ const AddressSelector = ({
         setStates(
           stateData.map((state) => ({
             value: state.iso2,
-            label: state.name
-          }))
+            label: state.name,
+          })),
         );
       } catch (error) {
         if (!cancelled) {
@@ -120,15 +114,15 @@ const AddressSelector = ({
         setLocationError("");
 
         const response = await axios.get(
-          `${API_URL}/${selectedCountry}/states/${selectedState}/cities`
+          `${API_URL}/${selectedCountry}/states/${selectedState}/cities`,
         );
 
         if (!cancelled) {
           setCities(
             (response.data.data || []).map((city) => ({
               value: city.name,
-              label: city.name
-            }))
+              label: city.name,
+            })),
           );
         }
       } catch (error) {
@@ -172,18 +166,18 @@ const AddressSelector = ({
       borderColor: state.isFocused ? "#2563eb" : "#dce2ea",
       boxShadow: state.isFocused ? "0 0 0 1px #2563eb" : "none",
       "&:hover": {
-        borderColor: "#2563eb"
-      }
+        borderColor: "#2563eb",
+      },
     }),
 
     menu: (base) => ({
       ...base,
-      zIndex: 20
+      zIndex: 20,
     }),
 
     menuPortal: (base) => ({
       ...base,
-      zIndex: 9999
+      zIndex: 9999,
     }),
 
     option: (base, state) => ({
@@ -191,23 +185,23 @@ const AddressSelector = ({
       backgroundColor: state.isSelected
         ? "#2563eb"
         : state.isFocused
-        ? "#eff6ff"
-        : "#fff",
+          ? "#eff6ff"
+          : "#fff",
       color: state.isSelected ? "#fff" : "#17243a",
-      cursor: "pointer"
+      cursor: "pointer",
     }),
 
     placeholder: (base) => ({
       ...base,
       color: "#94a3b8",
-      fontSize: "14px"
+      fontSize: "14px",
     }),
 
     singleValue: (base) => ({
       ...base,
       color: "#17243a",
-      fontSize: "14px"
-    })
+      fontSize: "14px",
+    }),
   };
 
   const getSelectedOption = (options, value) =>
@@ -215,7 +209,6 @@ const AddressSelector = ({
 
   return (
     <div className="location-selector">
-
       {/* Country */}
       <div className="form-field">
         <label>
@@ -235,9 +228,7 @@ const AddressSelector = ({
         />
 
         {errors[countryField] && (
-          <small className="error-text">
-            {errors[countryField]}
-          </small>
+          <small className="error-text">{errors[countryField]}</small>
         )}
       </div>
 
@@ -257,8 +248,8 @@ const AddressSelector = ({
               loadingStates
                 ? "Loading regions..."
                 : states.length
-                ? "Search or select region..."
-                : "No regions available"
+                  ? "Search or select region..."
+                  : "No regions available"
             }
             isLoading={loadingStates}
             isDisabled={loadingStates || states.length === 0}
@@ -269,9 +260,7 @@ const AddressSelector = ({
           />
 
           {errors[stateField] && (
-            <small className="error-text">
-              {errors[stateField]}
-            </small>
+            <small className="error-text">{errors[stateField]}</small>
           )}
         </div>
       )}
@@ -286,17 +275,15 @@ const AddressSelector = ({
           <Select
             options={cities}
             value={getSelectedOption(cities, selectedCity)}
-            onChange={(option) =>
-              updateField(cityField, option?.value || "")
-            }
+            onChange={(option) => updateField(cityField, option?.value || "")}
             placeholder={
               loadingCities
                 ? "Loading cities..."
                 : selectedState
-                ? "Search or select city..."
-                : states.length === 0
-                ? "City lookup unavailable for this country"
-                : "Select a region first"
+                  ? "Search or select city..."
+                  : states.length === 0
+                    ? "City lookup unavailable for this country"
+                    : "Select a region first"
             }
             isLoading={loadingCities}
             isDisabled={
@@ -312,19 +299,12 @@ const AddressSelector = ({
           />
 
           {errors[cityField] && (
-            <small className="error-text">
-              {errors[cityField]}
-            </small>
+            <small className="error-text">{errors[cityField]}</small>
           )}
         </div>
       )}
 
-      {locationError && (
-        <small className="error-text">
-          {locationError}
-        </small>
-      )}
-
+      {locationError && <small className="error-text">{locationError}</small>}
     </div>
   );
 };
