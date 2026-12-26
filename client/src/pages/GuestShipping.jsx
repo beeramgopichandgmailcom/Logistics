@@ -1,5 +1,6 @@
 
 import { useState } from "react";
+import { useAuth } from "../context/AuthContext";
 import { Link } from "react-router-dom";
 import IntlTelInput from "@intl-tel-input/react";
 import "intl-tel-input/styles";
@@ -19,7 +20,7 @@ import {
 
 import "../styles/GuestShipping.css";
 import AddressSelector from "../components/AddressSelector";
-import { createShipment } from "../services/shipmentService";
+import { createShipment,createUserShipment } from "../services/shipmentService";
 const steps = [
   { title: "Sender Address", icon: User },
   { title: "Receiver Address", icon: MapPin },
@@ -62,9 +63,16 @@ packageHeight: "",
 packageDescription: ""
 };
 
-function GuestShipping() {
+function GuestShipping({ isUser = false }) {
+  const { user } = useAuth();
+
   const [currentStep, setCurrentStep] = useState(0);
-  const [formData, setFormData] = useState(initialData);
+
+  const [formData, setFormData] = useState(() => ({
+    ...initialData,
+    senderName: isUser ? user?.name || "" : "",
+    senderEmail: isUser ? user?.email || "" : ""
+  }));
   const [errors, setErrors] = useState({});
   const [submitted, setSubmitted] = useState(false);
   const [shipmentId, setShipmentId] = useState("");
@@ -277,7 +285,9 @@ const handleSubmit = async () => {
   setSubmitError("");
 
   try {
-    const response = await createShipment(formData);
+    const response = isUser
+  ? await createUserShipment(formData)
+  : await createShipment(formData);
 
     if (!response.success || !response.data?.shipmentId) {
       throw new Error("Invalid response received from server");
@@ -496,10 +506,13 @@ if (submitted) {
           </div>
         </div>
 
-        <Link to="/" className="primary-btn">
-          Back to Home
-          <ArrowRight size={18} />
-        </Link>
+        <Link
+  to={isUser ? "/dashboard" : "/"}
+  className="primary-btn"
+>
+  {isUser ? "Back to Dashboard" : "Back to Home"}
+  <ArrowRight size={18} />
+</Link>
 
       </main>
     </>
@@ -511,12 +524,18 @@ if (submitted) {
     <>
       <main className="guest-shipping-page">
 
-        <Link to="/logistics" className="back-link">
-          <ArrowLeft size={17} /> Back to Shipping Options
-        </Link>
+        <Link
+  to={isUser ? "/dashboard" : "/logistics"}
+  className="back-link"
+>
+  <ArrowLeft size={17} />
+  {isUser ? "Back to Dashboard" : "Back to Shipping Options"}
+</Link>
 
         <div className="wizard-heading">
-          <span className="eyebrow">GUEST SHIPPING</span>
+          <span className="eyebrow">
+  {isUser ? "USER SHIPPING" : "GUEST SHIPPING"}
+</span>
           <h1>Let's get your shipment <span>moving.</span></h1>
           <p>
             Provide the following information to prepare

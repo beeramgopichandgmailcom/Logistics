@@ -94,12 +94,9 @@ function Logistics() {
               <li><ShieldCheck size={17}/> Save delivery addresses</li>
             </ul>
 
-            <button
-              className="shipping-btn"
-              onClick={() => alert("Login functionality will be implemented next!")}
-            >
-              Login to Continue <ArrowRight size={18}/>
-            </button>
+            <Link to="/login" className="shipping-btn">
+  Login to Continue <ArrowRight size={18} />
+</Link>
           </div>
 
         </section>

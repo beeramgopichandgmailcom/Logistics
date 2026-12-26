@@ -3,8 +3,11 @@ const express = require("express");
 const cors = require("cors");
 require("dotenv").config();
 const mongoose = require("mongoose");
+const cookieParser = require("cookie-parser");
+
 const app = express();
 const connectDB = require("./config/db");
+const authRoutes = require("./routes/authRoutes");
 const shipmentRoutes = require("./routes/shipmentRoutes");
 const PORT = process.env.PORT || 5000;
 const CSC_BASE_URL = "https://api.countrystatecity.in/v1";
@@ -16,12 +19,15 @@ const locationCache = new Map();
 // Middleware
 app.use(
   cors({
-    origin: "http://localhost:5173"
+    origin: "http://localhost:5173",
+    credentials: true
   })
 );
 
 app.use(express.json());
-
+app.use(cookieParser());
+//Auth routes
+app.use("/api/auth", authRoutes);
 // Shipment routes
 app.use("/api/shipments", shipmentRoutes);
 // Basic health check

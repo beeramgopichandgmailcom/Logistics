@@ -89,11 +89,12 @@ const shipmentSchema = new mongoose.Schema(
     },
 
     createdBy: {
-      type: String,
-      enum: ["Guest", "User"],
-      required: true,
-      default: "Guest"
-    },
+  type: String,
+  required: true,
+  trim: true,
+  default: "Guest",
+  index: true
+},
 
     createdByUser: {
       type: mongoose.Schema.Types.ObjectId,
@@ -174,11 +175,12 @@ const shipmentSchema = new mongoose.Schema(
       default: "Shipment Created"
     }
   },
-  {
+
+  { 
     timestamps: true
   }
 );
-
+shipmentSchema.index({ "receiver.email": 1 });
 // Generate a Shipment ID automatically if one isn't supplied
 shipmentSchema.pre("validate", function () {
   if (!this.shipmentId) {
