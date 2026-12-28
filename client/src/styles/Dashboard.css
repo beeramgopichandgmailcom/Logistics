@@ -317,6 +317,70 @@
 }
 
 /* ================================
+   SHIPMENT CARD ACTIONS
+================================ */
+
+.shipment-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-top: 18px;
+  margin-top: 17px;
+  border-top: 1px solid #f0f2f6;
+}
+
+.shipment-card-actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 9px 15px;
+  border-radius: 7px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+/* Edit Button */
+
+.shipment-edit-btn {
+  color: #e9692b;
+  background: #fff3ec;
+  border: 1px solid #ffd7c3;
+}
+
+.shipment-edit-btn:hover {
+  background: #ffe6d8;
+  border-color: #ffb58f;
+  transform: translateY(-1px);
+}
+
+/* Cancel Button */
+
+.shipment-cancel-btn {
+  color: #c43e3e;
+  background: #fff1f1;
+  border: 1px solid #ffd0d0;
+}
+
+.shipment-cancel-btn:hover {
+  background: #ffe4e4;
+  border-color: #f1aaaa;
+  transform: translateY(-1px);
+}
+
+.shipment-card-actions button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ================================
    EMPTY STATE
 ================================ */
 
@@ -538,6 +602,16 @@
     align-items: flex-start;
     flex-direction: column;
   }
+  .shipment-card-actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 9px;
+  }
+
+  .shipment-card-actions button {
+    width: 100%;
+    padding: 11px;
+  }
 }
 
 @media (max-width: 360px) {
@@ -595,5 +669,249 @@
 
   .dashboard-header-actions button {
     width: 100%;
+  }
+}
+
+/* ================================
+   CANCEL SHIPMENT MODAL
+================================ */
+
+.cancel-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(4px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  z-index: 9999;
+}
+
+.cancel-modal {
+  width: 100%;
+  max-width: 440px;
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 30px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+  animation: cancelModalAppear 0.25s ease;
+}
+
+.cancel-modal h2 {
+  font-size: 23px;
+  color: #1e293b;
+  margin: 0 0 12px;
+}
+
+.cancel-modal p {
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 18px;
+}
+
+.cancel-modal strong {
+  display: block;
+  background: #f7f9fc;
+  border: 1px solid #e5eaf1;
+  border-radius: 8px;
+  padding: 12px;
+  color: #334155;
+  font-size: 13px;
+  word-break: break-all;
+}
+
+.cancel-modal-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.cancel-modal-actions button {
+  flex: 1;
+  padding: 12px;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.cancel-modal-actions button:first-child {
+  background: #ffffff;
+  color: #475569;
+  border: 1px solid #dbe2ea;
+}
+
+.cancel-modal-actions button:first-child:hover {
+  background: #f1f5f9;
+}
+
+.cancel-modal-actions button:last-child {
+  background: #dc4545;
+  color: #ffffff;
+  border: 1px solid #dc4545;
+}
+
+.cancel-modal-actions button:last-child:hover {
+  background: #c93636;
+}
+
+.cancel-modal-actions button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+@keyframes cancelModalAppear {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (max-width: 480px) {
+  .cancel-modal {
+    padding: 23px;
+  }
+
+  .cancel-modal-actions {
+    flex-direction: column-reverse;
+  }
+}
+
+.shipment-track-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border: 1px solid #f07836;
+  border-radius: 8px;
+  background: #fff2e9;
+  color: #e66c2d;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.shipment-track-btn:hover {
+  background: #f07836;
+  color: #ffffff;
+}
+
+/* ================================
+   Shipment Status Filter Tabs
+================================ */
+
+.shipment-status-filters {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  margin: 22px 0;
+  padding: 4px 2px 12px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
+  -webkit-overflow-scrolling: touch;
+}
+
+.shipment-status-filters::-webkit-scrollbar {
+  height: 5px;
+}
+
+.shipment-status-filters::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.shipment-status-filters::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 10px;
+}
+
+.status-filter-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  flex-shrink: 0;
+  padding: 11px 15px;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #64748b;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.status-filter-tab:hover {
+  border-color: #ff7834;
+  color: #ff7834;
+  background: #fff8f3;
+}
+
+.status-filter-tab.active {
+  background: #fff1e8;
+  border-color: #ff7834;
+  color: #e96525;
+  box-shadow: 0 2px 6px rgba(255, 120, 52, 0.1);
+}
+
+.status-filter-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 23px;
+  height: 23px;
+  padding: 0 6px;
+  border-radius: 7px;
+  background: #f1f5f9;
+  color: #64748b;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.status-filter-tab.active .status-filter-count {
+  background: #ff7834;
+  color: #ffffff;
+}
+
+/* Keyboard accessibility */
+.status-filter-tab:focus-visible {
+  outline: 3px solid rgba(255, 120, 52, 0.25);
+  outline-offset: 3px;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 600px) {
+  .shipment-status-filters {
+    gap: 8px;
+    margin: 17px 0;
+    padding-bottom: 10px;
+  }
+
+  .status-filter-tab {
+    padding: 10px 12px;
+    font-size: 12px;
+    gap: 7px;
+  }
+
+  .status-filter-count {
+    min-width: 21px;
+    height: 21px;
+    font-size: 10px;
   }
 }

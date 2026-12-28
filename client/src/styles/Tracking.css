@@ -1,0 +1,763 @@
+/* ================================
+   TRACKING PAGE
+================================ */
+
+.tracking-page {
+  min-height: 100vh;
+  background: #f7f9fc;
+}
+
+.tracking-main {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 65px 24px 90px;
+}
+
+/* ================================
+   TRACKING HERO
+================================ */
+
+.tracking-hero {
+  max-width: 850px;
+  margin: 0 auto 55px;
+  text-align: center;
+}
+
+.tracking-heading {
+  margin-bottom: 30px;
+}
+
+.tracking-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #f07836;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  margin-bottom: 18px;
+}
+
+.tracking-heading h1 {
+  font-size: clamp(34px, 5vw, 52px);
+  font-weight: 700;
+  color: #17243a;
+  line-height: 1.15;
+  margin-bottom: 16px;
+}
+
+.tracking-heading h1 span {
+  color: #f07836;
+}
+
+.tracking-heading p {
+  color: #687386;
+  font-size: 16px;
+  line-height: 1.7;
+  max-width: 650px;
+  margin: 0 auto;
+}
+
+/* ================================
+   SEARCH FORM
+================================ */
+
+.tracking-form {
+  width: 100%;
+}
+
+.tracking-input-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: #ffffff;
+  border: 1px solid #e1e6ef;
+  border-radius: 14px;
+  padding: 9px 10px 9px 20px;
+  box-shadow: 0 8px 25px rgba(30, 45, 70, 0.06);
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+.tracking-input-wrapper:focus-within {
+  border-color: #f07836;
+  box-shadow: 0 0 0 4px rgba(240, 120, 54, 0.1);
+}
+
+.tracking-input-wrapper > svg {
+  color: #8994a5;
+  flex-shrink: 0;
+}
+
+.tracking-input-wrapper input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #17243a;
+  font-size: 15px;
+  padding: 12px 0;
+}
+
+.tracking-input-wrapper input::placeholder {
+  color: #a0a9b7;
+}
+
+.tracking-input-wrapper button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  border: none;
+  border-radius: 9px;
+  background: #f07836;
+  color: #ffffff;
+  padding: 15px 23px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    transform 0.2s;
+}
+
+.tracking-input-wrapper button:hover:not(:disabled) {
+  background: #df6426;
+  transform: translateY(-1px);
+}
+
+.tracking-input-wrapper button:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+/* ================================
+   ERROR MESSAGE
+================================ */
+
+.tracking-error {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  margin-top: 18px;
+  color: #dc3545;
+  font-size: 14px;
+}
+
+/* ================================
+   LOADING
+================================ */
+
+.tracking-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 50px 20px;
+  color: #687386;
+}
+
+.tracking-spinner {
+  animation: tracking-spin 1s linear infinite;
+}
+
+@keyframes tracking-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ================================
+   TRACKING RESULTS
+================================ */
+
+.tracking-results {
+  background: #ffffff;
+  border: 1px solid #e8edf3;
+  border-radius: 18px;
+  padding: 32px;
+  box-shadow: 0 10px 35px rgba(30, 45, 70, 0.05);
+}
+
+.tracking-result-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding-bottom: 25px;
+  border-bottom: 1px solid #edf0f5;
+}
+
+.tracking-section-label {
+  display: block;
+  color: #f07836;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  margin-bottom: 8px;
+}
+
+.tracking-result-header h2 {
+  color: #17243a;
+  font-size: 25px;
+  margin: 0;
+}
+
+.tracking-status-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff2e9;
+  color: #e66c2d;
+  padding: 10px 16px;
+  border-radius: 30px;
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* ================================
+   SUMMARY CARDS
+================================ */
+
+.tracking-summary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  padding: 28px 0;
+  border-bottom: 1px solid #edf0f5;
+}
+
+.tracking-summary > div {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: #f8f9fc;
+  padding: 20px;
+  border-radius: 12px;
+  min-width: 0;
+}
+
+.tracking-summary span {
+  color: #8791a1;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.tracking-summary strong {
+  color: #17243a;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+/* ================================
+   TRACKING TIMELINE
+================================ */
+
+.tracking-history {
+  padding-top: 28px;
+}
+
+.tracking-history h3 {
+  color: #17243a;
+  font-size: 20px;
+  margin-bottom: 28px;
+}
+
+.tracking-timeline {
+  display: flex;
+  flex-direction: column;
+}
+
+.timeline-item {
+  display: flex;
+  gap: 20px;
+  min-height: 105px;
+}
+
+.timeline-indicator {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 22px;
+  flex-shrink: 0;
+}
+
+.timeline-dot {
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: #f07836;
+  border: 4px solid #ffe4d4;
+  box-shadow: 0 0 0 3px #fff4ed;
+  z-index: 1;
+}
+
+.timeline-line {
+  width: 2px;
+  flex: 1;
+  min-height: 55px;
+  background: #f3c3a6;
+}
+
+.timeline-content {
+  padding-bottom: 28px;
+}
+
+.timeline-content h4 {
+  color: #17243a;
+  font-size: 16px;
+  font-weight: 700;
+  margin: 0 0 7px;
+}
+
+.timeline-content p {
+  color: #687386;
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 0 0 9px;
+}
+
+.timeline-content > span {
+  color: #99a2af;
+  font-size: 12px;
+}
+
+/* ================================
+   RESPONSIVE DESIGN
+================================ */
+
+@media (max-width: 768px) {
+  .tracking-main {
+    padding: 45px 18px 65px;
+  }
+
+  .tracking-hero {
+    margin-bottom: 35px;
+  }
+
+  .tracking-summary {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .tracking-results {
+    padding: 22px;
+  }
+
+  .tracking-result-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 480px) {
+  .tracking-main {
+    padding: 35px 14px 50px;
+  }
+
+  .tracking-heading h1 {
+    font-size: 34px;
+  }
+
+  .tracking-heading p {
+    font-size: 14px;
+  }
+
+  .tracking-input-wrapper {
+    flex-wrap: wrap;
+    padding: 12px;
+    gap: 10px;
+  }
+
+  .tracking-input-wrapper input {
+    flex: 1;
+  }
+
+  .tracking-input-wrapper button {
+    width: 100%;
+  }
+
+  .tracking-results {
+    padding: 18px;
+  }
+
+  .tracking-result-header h2 {
+    font-size: 21px;
+  }
+
+  .tracking-status-badge {
+    font-size: 12px;
+  }
+
+  .timeline-item {
+    gap: 14px;
+  }
+}
+
+/* ================================
+   TRACKING HISTORY HEADING
+================================ */
+
+.tracking-history-heading {
+  margin-bottom: 35px;
+}
+
+.tracking-history-heading h3 {
+  margin-bottom: 8px;
+}
+
+.tracking-history-heading p {
+  color: #8791a1;
+  font-size: 14px;
+}
+
+/* ================================
+   HORIZONTAL PROGRESS TRACKER
+================================ */
+
+.tracking-progress {
+  position: relative;
+  padding: 10px 0 30px;
+  margin-bottom: 30px;
+  overflow-x: auto;
+}
+
+.tracking-progress-track {
+  position: absolute;
+  top: 25px;
+  left: 8.333%;
+  right: 8.333%;
+  height: 4px;
+  background: #e8edf3;
+  border-radius: 10px;
+}
+
+.tracking-progress-track-filled {
+  height: 100%;
+  background: #f07836;
+  border-radius: 10px;
+  transition: width 0.5s ease;
+}
+
+.tracking-progress-stages {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(100px, 1fr));
+  min-width: 650px;
+}
+
+.tracking-progress-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+  color: #a0a9b7;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.tracking-progress-stage-dot {
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #e8edf3;
+  color: #8994a5;
+  border: 4px solid #ffffff;
+  box-shadow: 0 0 0 1px #e8edf3;
+  font-size: 12px;
+  font-weight: 700;
+  z-index: 1;
+}
+
+.tracking-progress-stage.completed .tracking-progress-stage-dot,
+.tracking-progress-stage.current .tracking-progress-stage-dot {
+  background: #f07836;
+  color: #ffffff;
+  box-shadow: 0 0 0 3px #ffe5d5;
+}
+
+.tracking-progress-stage.completed {
+  color: #e66c2d;
+}
+
+.tracking-progress-stage.current {
+  color: #17243a;
+}
+
+/* ================================
+   DETAILED TIMELINE
+================================ */
+
+.tracking-timeline-section {
+  padding-top: 30px;
+  border-top: 1px solid #edf0f5;
+}
+
+.tracking-timeline-section h3 {
+  margin-bottom: 30px;
+}
+
+.timeline-item {
+  display: flex;
+  gap: 20px;
+  min-height: 110px;
+}
+
+.timeline-indicator {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 22px;
+  flex-shrink: 0;
+}
+
+.timeline-dot {
+  width: 17px;
+  height: 17px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #e8edf3;
+  border: 3px solid #ffffff;
+  box-shadow: 0 0 0 2px #e8edf3;
+  color: white;
+  font-size: 10px;
+  font-weight: 700;
+  z-index: 1;
+}
+
+.timeline-line {
+  width: 2px;
+  flex: 1;
+  min-height: 65px;
+  background: #e8edf3;
+}
+
+.timeline-item.completed .timeline-dot,
+.timeline-item.current .timeline-dot {
+  background: #f07836;
+  box-shadow: 0 0 0 3px #ffe5d5;
+}
+
+.timeline-item.current .timeline-dot {
+  box-shadow: 0 0 0 5px #ffe5d5;
+}
+
+.timeline-content {
+  flex: 1;
+  padding-bottom: 28px;
+}
+
+.timeline-title-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.timeline-content h4 {
+  margin: 0;
+  color: #17243a;
+  font-size: 15px;
+}
+
+.timeline-content p {
+  color: #687386;
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 0 0 8px;
+}
+
+.timeline-content > span {
+  color: #99a2af;
+  font-size: 12px;
+}
+
+.stage-current-label,
+.stage-completed-label,
+.stage-upcoming-label {
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.stage-current-label {
+  background: #fff0e6;
+  color: #e66c2d;
+}
+
+.stage-completed-label {
+  background: #e9f7ef;
+  color: #218653;
+}
+
+.stage-upcoming-label {
+  background: #f0f2f5;
+  color: #8791a1;
+}
+
+.stage-pending-text {
+  color: #a0a9b7 !important;
+}
+
+/* ================================
+   CANCELLED SHIPMENT
+================================ */
+
+.tracking-cancelled {
+  padding: 16px 20px;
+  margin-bottom: 25px;
+  background: #fff1f1;
+  border: 1px solid #f4caca;
+  border-radius: 10px;
+  color: #c03939;
+}
+
+.tracking-cancelled strong {
+  display: block;
+  margin-bottom: 5px;
+}
+
+.tracking-cancelled p {
+  font-size: 13px;
+  margin: 0;
+}
+
+.timeline-cancelled-entry {
+  display: flex;
+  gap: 20px;
+  padding: 5px 0 20px;
+}
+
+.cancelled-dot {
+  width: 22px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #dc4545;
+  color: white;
+  font-weight: 700;
+}
+
+.timeline-cancelled-entry h4 {
+  margin: 0 0 8px;
+  color: #c03939;
+}
+
+.timeline-cancelled-entry p {
+  color: #687386;
+  font-size: 13px;
+  margin: 0 0 8px;
+}
+
+.timeline-cancelled-entry > div > span {
+  color: #99a2af;
+  font-size: 12px;
+}
+
+/* ================================
+   RESPONSIVE PROGRESS TRACKER
+================================ */
+
+@media (max-width: 768px) {
+  .tracking-progress {
+    margin-right: -10px;
+    padding-bottom: 20px;
+  }
+
+  .progress-stages {
+    min-width: 650px;
+  }
+
+  .tracking-timeline-section {
+    padding-top: 20px;
+  }
+
+  .timeline-item {
+    min-height: 100px;
+  }
+}
+
+@media (max-width: 480px) {
+  .tracking-history-heading h3 {
+    font-size: 19px;
+  }
+
+  .timeline-title-row {
+    gap: 7px;
+  }
+
+  .timeline-content h4 {
+    font-size: 14px;
+  }
+}
+
+/* Progress tracker alignment */
+.tracking-progress-stages {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(100px, 1fr));
+  min-width: 650px;
+  width: 100%;
+}
+
+.tracking-progress-track {
+  position: absolute;
+  top: 15px;
+  left: calc(100% / 12);
+  right: calc(100% / 12);
+  width: auto;
+  height: 4px;
+  background: #e8edf3;
+  border-radius: 10px;
+  z-index: 0;
+}
+
+.tracking-progress-track-filled {
+  height: 100%;
+  width: 0;
+  background: #f07836;
+  border-radius: 10px;
+  transition: width 0.5s ease;
+}
+
+.tracking-progress-stage {
+  position: relative;
+  z-index: 1;
+}
+
+/* Every reached stage gets a completed indicator */
+.progress-stage.completed .progress-stage-dot,
+.timeline-item.completed .timeline-dot {
+  background: #f07836;
+  color: #ffffff;
+  box-shadow: 0 0 0 3px #ffe5d5;
+}
+
+/* Current stage remains visually highlighted */
+.progress-stage.current .progress-stage-dot,
+.timeline-item.current .timeline-dot {
+  background: #f07836;
+  color: #ffffff;
+  box-shadow: 0 0 0 4px #ffe5d5;
+}
+
+/* Vertical connector fills only between reached stages */
+.timeline-line.line-completed {
+  background: #f07836;
+}

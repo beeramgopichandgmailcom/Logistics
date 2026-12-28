@@ -17,3 +17,38 @@ export const createUserShipment = async (shipmentData) => {
 
   return response.data;
 };
+
+// Update authenticated user's shipment
+export const updateUserShipment = async (shipmentId, shipmentData) => {
+  const response = await axios.put(
+    `${API_URL}/shipments/${shipmentId}`,
+    shipmentData,
+    {
+      withCredentials: true,
+    },
+  );
+
+  return response.data;
+};
+
+// Cancel authenticated user's shipment
+export const cancelUserShipment = async (shipmentId, reason = "") => {
+  const response = await axios.patch(
+    `${API_URL}/shipments/${shipmentId}/cancel`,
+    { reason },
+    {
+      withCredentials: true,
+    },
+  );
+
+  return response.data;
+};
+
+// Track shipment using Shipment ID (Public)
+export const getShipmentTracking = async (shipmentId) => {
+  const response = await axios.get(
+    `${API_URL}/shipments/track/${encodeURIComponent(shipmentId)}`,
+  );
+
+  return response.data;
+};

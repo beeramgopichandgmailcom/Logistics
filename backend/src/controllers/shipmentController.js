@@ -52,7 +52,92 @@ const getUserShipments = async (req, res) => {
     });
   } catch (error) {
     console.error("Get User Shipments Error:", error);
+    return handleShipmentError(error, res);
+  }
+};
 
+// Track Shipment using Shipment ID (Public)
+const getShipmentTracking = async (req, res) => {
+  try {
+    const { shipmentId } = req.params;
+
+    if (!shipmentId || !shipmentId.trim()) {
+      return res.status(400).json({
+        success: false,
+        message: "Please provide a valid Shipment ID",
+      });
+    }
+
+    const tracking = await shipmentService.getShipmentTracking(
+      shipmentId.trim().toUpperCase(),
+    );
+
+    return res.status(200).json({
+      success: true,
+      message: "Shipment tracking details retrieved successfully",
+      data: tracking,
+    });
+  } catch (error) {
+    return handleShipmentError(error, res);
+  }
+};
+// Update Logged-in User's Shipment
+const updateUserShipment = async (req, res) => {
+  try {
+    const { shipmentId } = req.params;
+
+    const shipment = await shipmentService.updateUserShipment(
+      shipmentId,
+      req.body,
+      req.userId,
+    );
+
+    return res.status(200).json({
+      success: true,
+      message: "Shipment updated successfully",
+      data: {
+        shipmentId: shipment.shipmentId,
+        status: shipment.status,
+        updatedAt: shipment.updatedAt,
+        shipment,
+      },
+    });
+  } catch (error) {
+    return handleShipmentError(error, res);
+  }
+};
+
+// Cancel Logged-in User's Shipment
+const cancelUserShipment = async (req, res) => {
+  try {
+    const { shipmentId } = req.params;
+    const { reason = "" } = req.body;
+
+    if (typeof reason !== "string" || reason.length > 300) {
+      return res.status(400).json({
+        success: false,
+        message:
+          "Cancellation reason must be a string of at most 300 characters",
+      });
+    }
+
+    const shipment = await shipmentService.cancelUserShipment(
+      shipmentId,
+      req.userId,
+      reason.trim(),
+    );
+
+    return res.status(200).json({
+      success: true,
+      message: "Shipment cancelled successfully",
+      data: {
+        shipmentId: shipment.shipmentId,
+        status: shipment.status,
+        cancelledAt: shipment.cancelledAt,
+        shipment,
+      },
+    });
+  } catch (error) {
     return handleShipmentError(error, res);
   }
 };
@@ -93,4 +178,7 @@ module.exports = {
   createShipment,
   createUserShipment,
   getUserShipments,
+  updateUserShipment,
+  cancelUserShipment,
+  getShipmentTracking,
 };

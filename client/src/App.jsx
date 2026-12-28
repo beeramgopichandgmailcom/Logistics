@@ -10,6 +10,7 @@ import Dashboard from "./pages/Dashboard";
 import ForgotPassword from "./pages/ForgotPassword";
 import ResetPassword from "./pages/ResetPassword";
 import UserShipment from "./pages/UserShipment";
+import Tracking from "./pages/Tracking";
 import { AuthProvider, useAuth } from "./context/AuthContext";
 
 const GOOGLE_CLIENT_ID = import.meta.env.VITE_GOOGLE_CLIENT_ID;
@@ -51,6 +52,8 @@ function App() {
         <BrowserRouter>
           <Routes>
             <Route path="/" element={<Home />} />
+
+            <Route path="/tracking" element={<Tracking />} />
 
             {/* Public routes - Logged-out users only */}
             <Route

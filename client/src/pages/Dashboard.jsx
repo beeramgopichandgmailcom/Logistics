@@ -9,9 +9,12 @@ import {
   ArrowRight,
   Truck,
   LogOut,
+  Edit,
+  XCircle,
 } from "lucide-react";
 
 import { getUserShipments } from "../services/dashboardService";
+import { cancelUserShipment } from "../services/shipmentService";
 import { useAuth } from "../context/AuthContext";
 
 import "../styles/Dashboard.css";
@@ -24,9 +27,26 @@ const Dashboard = () => {
 
   const [outgoingShipments, setOutgoingShipments] = useState([]);
   const [incomingShipments, setIncomingShipments] = useState([]);
+  const shipmentStatuses = [
+    "Shipment Created",
+    "Pickup Scheduled",
+    "Picked Up",
+    "In Transit",
+    "Out for Delivery",
+    "Delivered",
+    "Cancelled",
+  ];
+
+  const [outgoingStatusFilter, setOutgoingStatusFilter] =
+    useState("Shipment Created");
+
+  const [incomingStatusFilter, setIncomingStatusFilter] =
+    useState("Shipment Created");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
-
+  const [cancellingShipmentId, setCancellingShipmentId] = useState("");
+  const [shipmentToCancel, setShipmentToCancel] = useState(null);
+  const [cancellationReason, setCancellationReason] = useState("");
   const fetchShipments = async () => {
     try {
       setLoading(true);
@@ -63,7 +83,50 @@ const Dashboard = () => {
       setLoggingOut(false);
     }
   };
+  const handleEditShipment = (shipment) => {
+    navigate("/dashboard/shipments/new", {
+      state: {
+        editShipment: shipment,
+      },
+    });
+  };
+  // Navigate to Tracking page for the selected shipment
+  const handleTrackShipment = (shipment) => {
+    navigate(`/tracking?shipmentId=${encodeURIComponent(shipment.shipmentId)}`);
+  };
+  // Open the cancellation dialog
+  const handleCancelShipment = (shipment) => {
+    setCancellationReason("");
+    setShipmentToCancel(shipment);
+  };
 
+  // Confirm cancellation
+  const confirmCancelShipment = async () => {
+    if (!shipmentToCancel) return;
+
+    try {
+      setCancellingShipmentId(shipmentToCancel.shipmentId);
+      setError("");
+
+      await cancelUserShipment(
+        shipmentToCancel.shipmentId,
+        cancellationReason.trim(),
+      );
+
+      setShipmentToCancel(null);
+
+      await fetchShipments();
+    } catch (error) {
+      console.error("Shipment Cancellation Error:", error);
+
+      setError(
+        error.response?.data?.message ||
+          "Unable to cancel shipment. Please try again.",
+      );
+    } finally {
+      setCancellingShipmentId("");
+    }
+  };
   useEffect(() => {
     fetchShipments();
   }, []);
@@ -81,7 +144,48 @@ const Dashboard = () => {
       year: "numeric",
     });
   };
+  const filterShipments = (shipments, selectedStatus) => {
+    return shipments.filter((shipment) => shipment.status === selectedStatus);
+  };
 
+  const filteredOutgoingShipments = filterShipments(
+    outgoingShipments,
+    outgoingStatusFilter,
+  );
+
+  const filteredIncomingShipments = filterShipments(
+    incomingShipments,
+    incomingStatusFilter,
+  );
+
+  const getStatusCount = (shipments, status) => {
+    return shipments.filter((shipment) => shipment.status === status).length;
+  };
+  const renderStatusFilters = (
+    shipments,
+    selectedStatus,
+    setSelectedStatus,
+  ) => {
+    return (
+      <div className="shipment-status-filters">
+        {shipmentStatuses.map((status) => (
+          <button
+            key={status}
+            type="button"
+            className={`status-filter-tab ${
+              selectedStatus === status ? "active" : ""
+            }`}
+            onClick={() => setSelectedStatus(status)}
+          >
+            <span>{status}</span>
+            <span className="status-filter-count">
+              {getStatusCount(shipments, status)}
+            </span>
+          </button>
+        ))}
+      </div>
+    );
+  };
   const renderShipments = (shipments, type) => {
     if (shipments.length === 0) {
       return (
@@ -138,6 +242,48 @@ const Dashboard = () => {
                 <strong>{formatDate(shipment.createdAt)}</strong>
               </div>
             </div>
+
+            {/* Shipment Actions */}
+            <div className="shipment-card-actions">
+              {/* Track Shipment - Available for all shipments */}
+              <button
+                type="button"
+                className="shipment-track-btn"
+                onClick={() => handleTrackShipment(shipment)}
+              >
+                <Truck size={16} />
+                Track Shipment
+              </button>
+
+              {/* Edit and Cancel - Only for eligible outgoing shipments */}
+              {type === "outgoing" &&
+                ["Shipment Created", "Pickup Scheduled"].includes(
+                  shipment.status,
+                ) && (
+                  <>
+                    <button
+                      type="button"
+                      className="shipment-edit-btn"
+                      onClick={() => handleEditShipment(shipment)}
+                    >
+                      <Edit size={16} />
+                      Edit
+                    </button>
+
+                    <button
+                      type="button"
+                      className="shipment-cancel-btn"
+                      onClick={() => handleCancelShipment(shipment)}
+                      disabled={cancellingShipmentId === shipment.shipmentId}
+                    >
+                      <XCircle size={16} />
+                      {cancellingShipmentId === shipment.shipmentId
+                        ? "Cancelling..."
+                        : "Cancel Shipment"}
+                    </button>
+                  </>
+                )}
+            </div>
           </div>
         ))}
       </div>
@@ -147,7 +293,12 @@ const Dashboard = () => {
   const totalInTransit = [...outgoingShipments, ...incomingShipments].filter(
     (shipment) => shipment.status?.toLowerCase() === "in transit",
   ).length;
-
+  const activeOutgoingCount = outgoingShipments.filter(
+    (shipment) => !["Delivered", "Cancelled"].includes(shipment.status),
+  ).length;
+  const activeIncomingCount = incomingShipments.filter(
+    (shipment) => !["Delivered", "Cancelled"].includes(shipment.status),
+  ).length;
   return (
     <div className="dashboard-page">
       <div className="dashboard-container">
@@ -189,7 +340,7 @@ const Dashboard = () => {
             </div>
             <div>
               <span>Outgoing Shipments</span>
-              <h2>{loading ? "..." : outgoingShipments.length}</h2>
+              <h2>{loading ? "..." : activeOutgoingCount}</h2>
             </div>
           </div>
 
@@ -199,7 +350,7 @@ const Dashboard = () => {
             </div>
             <div>
               <span>Incoming Shipments</span>
-              <h2>{loading ? "..." : incomingShipments.length}</h2>
+              <h2>{loading ? "..." : activeIncomingCount}</h2>
             </div>
           </div>
 
@@ -223,7 +374,7 @@ const Dashboard = () => {
             </div>
 
             <span className="shipment-count">
-              {outgoingShipments.length} shipments
+              {activeOutgoingCount} active shipments
             </span>
           </div>
 
@@ -233,10 +384,17 @@ const Dashboard = () => {
               Loading outgoing shipments...
             </div>
           ) : error ? null : (
-            renderShipments(outgoingShipments, "outgoing")
+            <>
+              {renderStatusFilters(
+                outgoingShipments,
+                outgoingStatusFilter,
+                setOutgoingStatusFilter,
+              )}
+
+              {renderShipments(filteredOutgoingShipments, "outgoing")}
+            </>
           )}
         </div>
-
         <div className="dashboard-section">
           <div className="section-header">
             <div>
@@ -245,7 +403,7 @@ const Dashboard = () => {
             </div>
 
             <span className="shipment-count">
-              {incomingShipments.length} shipments
+              {activeIncomingCount} active shipments
             </span>
           </div>
 
@@ -255,10 +413,17 @@ const Dashboard = () => {
               Loading incoming shipments...
             </div>
           ) : error ? null : (
-            renderShipments(incomingShipments, "incoming")
+            <>
+              {renderStatusFilters(
+                incomingShipments,
+                incomingStatusFilter,
+                setIncomingStatusFilter,
+              )}
+
+              {renderShipments(filteredIncomingShipments, "incoming")}
+            </>
           )}
         </div>
-
         {/* Error Message */}
         {error && (
           <div className="dashboard-error">
@@ -268,6 +433,53 @@ const Dashboard = () => {
               <RefreshCw size={16} />
               Try Again
             </button>
+          </div>
+        )}
+        {shipmentToCancel && (
+          <div className="cancel-modal-overlay">
+            <div className="cancel-modal">
+              <h2>Cancel Shipment?</h2>
+
+              <p>Are you sure you want to cancel this shipment?</p>
+
+              <strong>{shipmentToCancel.shipmentId}</strong>
+              <div className="cancel-reason-field">
+                <label htmlFor="cancellationReason">
+                  Reason for cancellation <span>*</span>
+                </label>
+
+                <textarea
+                  id="cancellationReason"
+                  value={cancellationReason}
+                  onChange={(e) => setCancellationReason(e.target.value)}
+                  placeholder="Please tell us why you want to cancel this shipment..."
+                  maxLength={300}
+                  rows={4}
+                  required
+                />
+
+                <small>{cancellationReason.length}/300 characters</small>
+              </div>
+              <div className="cancel-modal-actions">
+                <button
+                  type="button"
+                  onClick={() => setShipmentToCancel(null)}
+                  disabled={Boolean(cancellingShipmentId)}
+                >
+                  Keep Shipment
+                </button>
+
+                <button
+                  type="button"
+                  onClick={confirmCancelShipment}
+                  disabled={
+                    Boolean(cancellingShipmentId) || !cancellationReason.trim()
+                  }
+                >
+                  {cancellingShipmentId ? "Cancelling..." : "Cancel Shipment"}
+                </button>
+              </div>
+            </div>
           </div>
         )}
       </div>

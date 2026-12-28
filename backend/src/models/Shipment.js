@@ -77,6 +77,37 @@ const addressSchema = new mongoose.Schema(
   { _id: false },
 );
 
+// Shipment tracking history
+const trackingHistorySchema = new mongoose.Schema(
+  {
+    status: {
+      type: String,
+      enum: [
+        "Shipment Created",
+        "Pickup Scheduled",
+        "Picked Up",
+        "In Transit",
+        "Out for Delivery",
+        "Delivered",
+        "Cancelled",
+      ],
+      required: true,
+    },
+
+    updatedAt: {
+      type: Date,
+      default: Date.now,
+    },
+
+    description: {
+      type: String,
+      trim: true,
+      default: "",
+    },
+  },
+  { _id: false },
+);
+
 // Main Shipment Schema
 const shipmentSchema = new mongoose.Schema(
   {
@@ -173,6 +204,36 @@ const shipmentSchema = new mongoose.Schema(
       ],
       default: "Shipment Created",
     },
+
+    trackingHistory: {
+      type: [trackingHistorySchema],
+      default: [],
+    },
+    // Shipment modification information
+    lastModifiedBy: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "User",
+      default: null,
+    },
+
+    // Shipment cancellation information
+    cancelledAt: {
+      type: Date,
+      default: null,
+    },
+
+    cancelledBy: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "User",
+      default: null,
+    },
+
+    cancellationReason: {
+      type: String,
+      trim: true,
+      default: "",
+      maxlength: [300, "Cancellation reason cannot exceed 300 characters"],
+    },
   },
 
   {
@@ -182,6 +243,25 @@ const shipmentSchema = new mongoose.Schema(
 shipmentSchema.index({ "receiver.email": 1 });
 // Generate a Shipment ID automatically if one isn't supplied
 shipmentSchema.pre("validate", function () {
+  // Record the initial shipment status
+  if (this.isNew && this.trackingHistory.length === 0) {
+    this.trackingHistory.push({
+      status: this.status,
+      updatedAt: new Date(),
+      description: "Shipment has been created.",
+    });
+  }
+
+  // Record every subsequent status change
+  else if (!this.isNew && this.isModified("status")) {
+    this.trackingHistory.push({
+      status: this.status,
+      updatedAt: new Date(),
+      description: `Shipment status changed to ${this.status}.`,
+    });
+  }
+
+  // Generate Shipment ID if one isn't supplied
   if (!this.shipmentId) {
     const now = new Date();
 

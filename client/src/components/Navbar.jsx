@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, NavLink } from "react-router-dom";
+import { Link, NavLink, useNavigate } from "react-router-dom";
 import { Package, Menu, X, Search, Truck } from "lucide-react";
 
 import "../index.css";
@@ -8,12 +8,23 @@ function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [trackingOpen, setTrackingOpen] = useState(false);
   const [shipmentId, setShipmentId] = useState("");
-
+  const navigate = useNavigate();
   const closeMenu = () => setMenuOpen(false);
 
   const toggleTracking = () => {
     setTrackingOpen((prev) => !prev);
     setMenuOpen(false);
+  };
+
+  const handleTrackShipment = () => {
+    const trimmedShipmentId = shipmentId.trim();
+
+    if (!trimmedShipmentId) return;
+
+    navigate(`/tracking?shipmentId=${encodeURIComponent(trimmedShipmentId)}`);
+
+    setTrackingOpen(false);
+    setShipmentId("");
   };
 
   return (
@@ -91,7 +102,11 @@ function Navbar() {
                 onChange={(e) => setShipmentId(e.target.value.toUpperCase())}
               />
 
-              <button type="button" disabled={!shipmentId.trim()}>
+              <button
+                type="button"
+                disabled={!shipmentId.trim()}
+                onClick={handleTrackShipment}
+              >
                 Track Shipment <span>→</span>
               </button>
             </div>
