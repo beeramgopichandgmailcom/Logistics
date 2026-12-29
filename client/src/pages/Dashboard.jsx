@@ -186,6 +186,18 @@ const Dashboard = () => {
       </div>
     );
   };
+  const normalizeEmail = (email) => email?.trim().toLowerCase() || "";
+
+  const isAuthenticatedUserShipment = (shipment) => {
+    return normalizeEmail(shipment.createdBy) === normalizeEmail(user?.email);
+  };
+
+  const isGuestShipmentForCurrentUser = (shipment) => {
+    return (
+      shipment.createdBy?.trim().toLowerCase() === "guest" &&
+      normalizeEmail(shipment.sender?.email) === normalizeEmail(user?.email)
+    );
+  };
   const renderShipments = (shipments, type) => {
     if (shipments.length === 0) {
       return (
@@ -203,89 +215,136 @@ const Dashboard = () => {
 
     return (
       <div className="shipment-list">
-        {shipments.map((shipment) => (
-          <div className="shipment-card" key={shipment._id}>
-            <div className="shipment-card-top">
-              <div className="shipment-id">
-                <Package size={18} />
-                <span>{shipment.shipmentId}</span>
-              </div>
+        {shipments.map((shipment) => {
+          const isFinalStatus = ["Delivered", "Cancelled"].includes(
+            shipment.status,
+          );
+          return (
+            <div className="shipment-card" key={shipment._id}>
+              <div className="shipment-card-top">
+                <div className="shipment-id">
+                  <Package size={18} />
+                  <span>{shipment.shipmentId}</span>
+                </div>
 
-              <span
-                className={`shipment-status ${getStatusClass(shipment.status)}`}
-              >
-                {shipment.status}
-              </span>
-            </div>
-
-            <div className="shipment-card-details">
-              <div>
-                <span className="detail-label">
-                  {type === "outgoing" ? "Receiver" : "Sender"}
-                </span>
-
-                <strong>
-                  {type === "outgoing"
-                    ? shipment.receiver?.name
-                    : shipment.sender?.name}
-                </strong>
-
-                <span>
-                  {type === "outgoing"
-                    ? shipment.receiver?.email
-                    : shipment.sender?.email}
+                <span
+                  className={`shipment-status ${getStatusClass(shipment.status)}`}
+                >
+                  {shipment.status}
                 </span>
               </div>
 
-              <div>
-                <span className="detail-label">Shipment Date</span>
-                <strong>{formatDate(shipment.createdAt)}</strong>
+              <div className="shipment-card-details">
+                <div>
+                  <span className="detail-label">
+                    {type === "outgoing" ? "Receiver" : "Sender"}
+                  </span>
+
+                  <strong>
+                    {type === "outgoing"
+                      ? shipment.receiver?.name
+                      : shipment.sender?.name}
+                  </strong>
+
+                  <span>
+                    {type === "outgoing"
+                      ? shipment.receiver?.email
+                      : shipment.sender?.email}
+                  </span>
+                </div>
+
+                <div>
+                  <span className="detail-label">Shipment Date</span>
+                  <strong>{formatDate(shipment.createdAt)}</strong>
+                </div>
               </div>
-            </div>
 
-            {/* Shipment Actions */}
-            <div className="shipment-card-actions">
-              {/* Track Shipment - Available for all shipments */}
-              <button
-                type="button"
-                className="shipment-track-btn"
-                onClick={() => handleTrackShipment(shipment)}
-              >
-                <Truck size={16} />
-                Track Shipment
-              </button>
+              {/* Shipment Actions */}
+              <div className="shipment-card-actions">
+                {/* Tracking is available for every shipment */}
+                {!isFinalStatus && (
+                  <button
+                    type="button"
+                    className="shipment-track-btn"
+                    onClick={() => handleTrackShipment(shipment)}
+                  >
+                    <Truck size={16} />
+                    Track Shipment
+                  </button>
+                )}
+                {/* Authenticated user's own shipment */}
+                {!isFinalStatus &&
+                  type === "outgoing" &&
+                  isAuthenticatedUserShipment(shipment) &&
+                  ["Shipment Created", "Pickup Scheduled"].includes(
+                    shipment.status,
+                  ) && (
+                    <>
+                      <button
+                        type="button"
+                        className="shipment-edit-btn"
+                        onClick={() => handleEditShipment(shipment)}
+                      >
+                        <Edit size={16} />
+                        Edit
+                      </button>
 
-              {/* Edit and Cancel - Only for eligible outgoing shipments */}
-              {type === "outgoing" &&
-                ["Shipment Created", "Pickup Scheduled"].includes(
+                      <button
+                        type="button"
+                        className="shipment-cancel-btn"
+                        onClick={() => handleCancelShipment(shipment)}
+                        disabled={cancellingShipmentId === shipment.shipmentId}
+                      >
+                        <XCircle size={16} />
+                        {cancellingShipmentId === shipment.shipmentId
+                          ? "Cancelling..."
+                          : "Cancel Shipment"}
+                      </button>
+                    </>
+                  )}
+              </div>
+
+              {/* Guest-created shipment belonging to the logged-in sender */}
+              {!isFinalStatus &&
+                type === "outgoing" &&
+                isGuestShipmentForCurrentUser(shipment) && (
+                  <p className="shipment-restriction-message">
+                    This shipment was created as/by a Guest User. To edit or
+                    cancel the shipment, contact{" "}
+                    <a href="mailto:logistics.vinirji@gmail.com">
+                      logistics.vinirji@gmail.com
+                    </a>
+                    .
+                  </p>
+                )}
+
+              {/* Authenticated shipment that has progressed beyond editable stages */}
+              {!isFinalStatus &&
+                type === "outgoing" &&
+                isAuthenticatedUserShipment(shipment) &&
+                !["Shipment Created", "Pickup Scheduled"].includes(
                   shipment.status,
                 ) && (
-                  <>
-                    <button
-                      type="button"
-                      className="shipment-edit-btn"
-                      onClick={() => handleEditShipment(shipment)}
-                    >
-                      <Edit size={16} />
-                      Edit
-                    </button>
-
-                    <button
-                      type="button"
-                      className="shipment-cancel-btn"
-                      onClick={() => handleCancelShipment(shipment)}
-                      disabled={cancellingShipmentId === shipment.shipmentId}
-                    >
-                      <XCircle size={16} />
-                      {cancellingShipmentId === shipment.shipmentId
-                        ? "Cancelling..."
-                        : "Cancel Shipment"}
-                    </button>
-                  </>
+                  <p className="shipment-restriction-message">
+                    To edit or cancel this shipment, contact{" "}
+                    <a href="mailto:logistics.vinirji@gmail.com">
+                      logistics.vinirji@gmail.com
+                    </a>
+                    .
+                  </p>
                 )}
+              {isFinalStatus && (
+                <p className="shipment-restriction-message">
+                  Contact{" "}
+                  <a href="mailto:logistics.vinirji@gmail.com">
+                    logistics.vinirji@gmail.com
+                  </a>{" "}
+                  for any queries/grievances.
+                </p>
+              )}
             </div>
-          </div>
-        ))}
+          );
+        })}
       </div>
     );
   };

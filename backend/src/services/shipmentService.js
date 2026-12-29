@@ -83,7 +83,20 @@ const getUserShipments = async (userId) => {
   const email = user.email;
 
   const [outgoingShipments, incomingShipments] = await Promise.all([
-    Shipment.find({ createdBy: email }).sort({ createdAt: -1 }),
+    Shipment.find({
+      $or: [
+        // Shipments created while authenticated
+        { createdBy: email },
+
+        // Shipments created as Guest using the user's email
+        {
+          createdBy: "Guest",
+          "sender.email": email,
+        },
+      ],
+    }).sort({ createdAt: -1 }),
+
+    // Incoming shipments remain unchanged
     Shipment.find({ "receiver.email": email }).sort({ createdAt: -1 }),
   ]);
 
